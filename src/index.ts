@@ -8,9 +8,6 @@ import UiInput from "./Input";
 
 // 导出单独组件
 export {
-    UiRadioGroup, UiRadio,
-    UiCheckGroup, UiCheck,
-    UiSwitch,
-    UiPopup,
-    UiInput
+    UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
+    UiSwitch, UiPopup, UiInput
 };

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "esModuleInterop": true
+  },
+  "include": [
+    "src/**/*",
+    "env.d.ts"
+  ]
+}

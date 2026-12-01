@@ -1,0 +1,122 @@
+<!--meta {"title": "Switch 开关 · react-handless-ui 文档", "desc": "Switch 开关：一个表示布尔状态的开关。点击时切换内部状态，并通过 onChange 把新值交回你的组件。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Switch 开关</span></div>
+<div class="doc-head">
+  <span class="idx">01 / SWITCH</span>
+  <h1>Switch<span>开关</span></h1>
+  <p>一个表示布尔状态的开关。点击时切换内部状态，并通过 onChange 把新值交回你的组件。</p>
+  <div class="tags"><span class="tag cat">基础控件</span><span class="tag accent">v0.1.0</span><span class="tag ">受控 / 半受控</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="switch"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再用受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">switch.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiSwitch } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function NightMode() {
+<span class="ln">5</span>    const [on, setOn] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiSwitch value={on} onChange={next =&gt; setOn(next)}&gt;
+<span class="ln">9</span>            夜间模式
+<span class="ln">10</span>        &lt;/UiSwitch&gt;
+<span class="ln">11</span>    );
+<span class="ln">12</span>}</code></pre>
+</div>
+</section>
+
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">boolean</td><td class="req">false</td><td>开关当前状态。变化时会同步到组件内部。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(next: boolean) =&gt; void</td><td class="req">—</td><td>点击或键盘切换后触发，参数为切换后的值。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用后不响应点击与键盘，根元素追加 <code>disabled</code> class 并输出 <code>aria-disabled</code>。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。图标开关这类没有可见文案的场景必须传。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>渲染在 <ui-switch> 内部的内容，通常放文案或图标。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签与状态 class。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-switch
+<span class="ln">2</span>  class="ui-switch on"
+<span class="ln">3</span>  role="switch"
+<span class="ln">4</span>  aria-checked="true"
+<span class="ln">5</span>  tabindex="0"
+<span class="ln">6</span>  data-state="on"
+<span class="ln">7</span>&gt;夜间模式&lt;/ui-switch&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">switch.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-switch {
+<span class="ln">2</span>  display: inline-flex;
+<span class="ln">3</span>  align-items: center;
+<span class="ln">4</span>  width: 46px;
+<span class="ln">5</span>  height: 26px;
+<span class="ln">6</span>  padding: 3px;
+<span class="ln">7</span>  border-radius: 999px;
+<span class="ln">8</span>  background: #d9dde5;
+<span class="ln">9</span>  cursor: pointer;
+<span class="ln">10</span>  transition: background .2s ease;
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ui-switch.on { background: #2b4bf2; }
+<span class="ln">14</span>
+<span class="ln">15</span>.ui-switch::after {
+<span class="ln">16</span>  content: "";
+<span class="ln">17</span>  width: 20px;
+<span class="ln">18</span>  height: 20px;
+<span class="ln">19</span>  border-radius: 50%;
+<span class="ln">20</span>  background: #fff;
+<span class="ln">21</span>  transition: transform .2s ease;
+<span class="ln">22</span>}
+<span class="ln">23</span>
+<span class="ln">24</span>.ui-switch.on::after { transform: translateX(20px); }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>点击节流</h4><p>组件对点击做了节流处理，快速连点不会产生抖动式的多次 onChange。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>状态同步</h4><p>value 变化会同步组件内部状态；若父组件不更新 value，组件仍会在本地完成切换。class 与 <code>aria-checked</code> 永远同步，不会出现「看上是开、读屏是关」。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>根元素带 <code>role="switch"</code>、<code>aria-checked</code> 与 <code>tabindex="0"</code>；<kbd>Space</kbd> 与 <kbd>Enter</kbd> 均可切换，焦点可 Tab 到达。禁用时输出 <code>aria-disabled="true"</code> 并移出 Tab 序列。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>可访问名称。纯图标开关请传 <code>ariaLabel</code>，不要依赖内部 DOM 的文案被朗读。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="{{base}}index.html"><span class="dir">← 返回</span><span class="name">概览</span></a>
+  <a class="next" href="radio.html"><span class="dir">下一篇 →</span><span class="name">Radio 单选</span></a>
+</div>

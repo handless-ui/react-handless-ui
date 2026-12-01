@@ -1,0 +1,109 @@
+<!--meta {"title":"react-handless-ui · 面向 React 的无头组件库","desc":"react-handless-ui：零样式、状态即 class 的 React 无头组件库。三十个组件分为五类：基础控件（Switch、Radio、Check、Input、Popup）、表单控件（Select、MultiSelect、Combobox、Slider、Otp、NumberInput、TagInput、Rating、FileUpload、Mention）、浮层（Dialog、AlertDialog、Drawer、Popover、DropdownMenu、ContextMenu、Toast）、折叠与导航（Collapsible、Accordion、Tabs）、数据展示（Tree、VirtualList、InfiniteScroll、Cascader、TreeSelect）。","section":"home","demos":true}-->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">React · Headless · TypeScript</span>
+      <h1>交互逻辑归我们，<br><em>界面归你。</em></h1>
+      <p class="lead">一个不带任何默认样式的 React 组件库。从开关、单选、多选、输入与弹出层，到下拉、滑块、验证码、评分与文件上传，只负责状态与交互，把每一像素的界面决定权留给你的设计系统。</p>
+      <div class="install">
+        <span class="prompt">$</span>
+        <code>npm install --save react-handless-ui</code>
+        <button class="copy-btn" data-copy="self" type="button">复制</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="{{base}}guide/installation.html">阅读文档 →</a>
+        <a class="btn" href="{{base}}components/switch.html">浏览组件</a>
+      </div>
+      <div class="hero-meta">
+        <span><i></i>5 个组件</span>
+        <span><i></i>0 行默认 CSS</span>
+        <span><i></i>TypeScript 类型</span>
+        <span><i></i>{{license}} License</span>
+      </div>
+    </div>
+    <div class="hero-demo demo-skin">
+      <div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">preview / switch</span></div>
+    <div class="frame-body demo-skin">
+      <div data-demo="switch"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Why headless</span>
+        <h2>样式是你的事，<br>交互是我们的。</h2>
+      </div>
+      <p>传统的 UI 库把结构和皮肤绑在一起，改一个圆角就要覆盖十几条选择器。这里反过来：组件只渲染语义标签与状态 class，你用任意 CSS 方案接管外观。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="num">01 / Zero style</span>
+        <h3>零默认样式</h3>
+        <p>不注入任何 CSS，不污染全局选择器。Tailwind、CSS Modules、原生 SCSS 或 styled-components 都能直接作用。</p>
+        <code>import "react-handless-ui"</code>
+      </div>
+      <div class="feature">
+        <span class="num">02 / State as class</span>
+        <h3>状态写在 class 上</h3>
+        <p>开关的 <code>on / off</code>、单选的 <code>checked / unchecked</code> 会直接以 class 形式输出，样式只需跟随状态。</p>
+        <code>.ui-switch.on { }</code>
+      </div>
+      <div class="feature">
+        <span class="num">03 / Composable</span>
+        <h3>用组合代替配置</h3>
+        <p>Group 与 Item 通过 React Context 通信，不堆叠几十个 props。要新形态？组合现有组件即可。</p>
+        <code>&lt;UiRadioGroup&gt;</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Components</span>
+        <h2>三十个组件，<br>按用途分成五类。</h2>
+      </div>
+      <p>按基础控件、表单控件、浮层、折叠与导航、数据展示分成五类。每个组件都有交互演示、完整 Props 说明、真实渲染结构与样式示例，复制即用。</p>
+    </div>
+        <div class="comp-group">
+      <div class="comp-group-head"><h3>基础控件</h3><span class="count">05</span><span class="rule"></span></div>
+      <div class="component-grid">
+      <a class="comp-card" href="{{base}}components/switch.html">
+        <span class="idx">01 / SWITCH</span>
+        <h3>Switch <span class="zh">开关</span></h3>
+        <p>布尔状态的双态切换</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="{{base}}components/radio.html">
+        <span class="idx">02 / RADIO</span>
+        <h3>Radio <span class="zh">单选</span></h3>
+        <p>在互斥选项中选择一个</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="{{base}}components/check.html">
+        <span class="idx">03 / CHECK</span>
+        <h3>Check <span class="zh">多选</span></h3>
+        <p>在若干选项中选择多个</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="{{base}}components/input.html">
+        <span class="idx">04 / INPUT</span>
+        <h3>Input <span class="zh">输入框</span></h3>
+        <p>带格式化与过滤的文本输入</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="{{base}}components/popup.html">
+        <span class="idx">05 / POPUP</span>
+        <h3>Popup <span class="zh">弹出层</span></h3>
+        <p>全屏遮罩与淡入淡出</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group"><div class="comp-group"><div class="comp-group"><div class="comp-group">

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input 输入框 · react-handless-ui 文档</title>
+<meta name="description" content="Input 输入框：带格式化与输入过滤的文本输入。聚焦时显示原始值，失焦后按 format 规则展示，pipe 负责在每次输入时拦截非法字符。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=bdb58d5e">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.2.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+    <a href="../guide/changelog.html" class="">更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="active">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+          <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Input 输入框</span></div>
+<div class="doc-head">
+  <span class="idx">04 / INPUT</span>
+  <h1>Input<span>输入框</span></h1>
+  <p>带格式化与输入过滤的文本输入。聚焦时显示原始值，失焦后按 format 规则展示，pipe 负责在每次输入时拦截非法字符。</p>
+  <div class="tags"><span class="tag cat">基础控件</span><span class="tag accent">v0.2.0</span><span class="tag ">原生 input</span><span class="tag ">format / pipe</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="input"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再用受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">input.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiInput } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Amount() {
+<span class="ln">5</span>    const [value, setValue] = useState(520.12);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiInput
+<span class="ln">9</span>            value={value}
+<span class="ln">10</span>            onInput={next =&gt; setValue(next)}
+<span class="ln">11</span>            format={input =&gt; Number(input).toLocaleString("zh-CN", {
+<span class="ln">12</span>                minimumFractionDigits: 2,
+<span class="ln">13</span>                maximumFractionDigits: 2
+<span class="ln">14</span>            })}
+<span class="ln">15</span>            pipe={next =&gt; String(next).replace(/[^\d.]/g, "")}
+<span class="ln">16</span>        /&gt;
+<span class="ln">17</span>    );
+<span class="ln">18</span>}</code></pre>
+</div>
+</section>
+
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string | number</td><td class="req">—</td><td>输入框的值。</td></tr>
+<tr><td class="name">onInput</td><td class="type">(next: any) =&gt; void</td><td class="req">—</td><td>每次输入或值被 pipe 修正后触发。</td></tr>
+<tr><td class="name">format</td><td class="type">(input: any) =&gt; any</td><td class="req">identity</td><td>仅在失焦状态展示时调用；聚焦时显示原始值。</td></tr>
+<tr><td class="name">pipe</td><td class="type">(next: any, old: any) =&gt; any</td><td class="req">返回 next</td><td>每次输入时调用，返回值会写回输入框。必须返回字符串。</td></tr>
+<tr><td class="name">type</td><td class="type">string</td><td class="req">text</td><td>透传给原生 input 的 type。</td></tr>
+<tr><td class="name">id / name</td><td class="type">string</td><td class="req">—</td><td>原生属性，便于 <code>&lt;label for&gt;</code> 关联与表单提交。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">—</td><td>原生占位文案。</td></tr>
+<tr><td class="name">disabled / readOnly</td><td class="type">boolean</td><td class="req">false</td><td>透传给原生 input。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>没有可见 label 时提供可访问名称。</td></tr>
+<tr><td class="name">ariaDescribedby</td><td class="type">string</td><td class="req">—</td><td>关联说明/错误提示元素的 id。</td></tr>
+<tr><td class="name">ariaInvalid</td><td class="type">boolean</td><td class="req">false</td><td>校验失败时输出 <code>aria-invalid="true"</code>。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签与状态 class。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;input class="ui-input" type="text" id="amount" aria-label="金额" value="520.12"&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">input.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-input {
+<span class="ln">2</span>  width: 100%;
+<span class="ln">3</span>  height: 44px;
+<span class="ln">4</span>  padding: 0 14px;
+<span class="ln">5</span>  border: 1px solid #d5d9e2;
+<span class="ln">6</span>  border-radius: 10px;
+<span class="ln">7</span>  font: inherit;
+<span class="ln">8</span>  color: #0f1115;
+<span class="ln">9</span>  outline: none;
+<span class="ln">10</span>  transition: border-color .15s, box-shadow .15s;
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ui-input:focus {
+<span class="ln">14</span>  border-color: #2b4bf2;
+<span class="ln">15</span>  box-shadow: 0 0 0 3px #eef1ff;
+<span class="ln">16</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>format 不改变值</h4><p>format 只影响失焦时的显示，不会回写 value；真正的数据清洗请放在 pipe 或提交时处理。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>pipe 必须返回字符串</h4><p>组件的输入处理会把返回值直接赋给 input，如果返回数字或 undefined，可能出现光标异常。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>失焦后格式化</h4><p>输入过程中始终展示用户原始输入，避免千分位逗号打断输入节奏；失焦后才格式化。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>渲染原生 <code>&lt;input&gt;</code>，键盘输入、输入法、读屏与移动端键盘都走浏览器原生能力，不做任何拦截。组件会把 <code>id</code>、<code>name</code>、<code>disabled</code>、<code>readOnly</code>、<code>aria-label</code>、<code>aria-describedby</code>、<code>aria-invalid</code> 原样透传。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>推荐写法</h4><p>优先用外部 <code>&lt;label for&gt;</code> 关联 <code>id</code>；没有可见 label 时传 <code>ariaLabel</code>；错误态同时给 <code>ariaInvalid</code> 与 <code>ariaDescribedby</code>。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="check.html"><span class="dir">← 上一篇</span><span class="name">Check 多选</span></a>
+  <a class="next" href="popup.html"><span class="dir">下一篇 →</span><span class="name">Popup 弹出层</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.2.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=bdb58d5e"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

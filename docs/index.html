@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>react-handless-ui · 面向 React 的无头组件库</title>
+<meta name="description" content="react-handless-ui：零样式、状态即 class 的 React 无头组件库。三十个组件分为五类：基础控件（Switch、Radio、Check、Input、Popup）、表单控件（Select、MultiSelect、Combobox、Slider、Otp、NumberInput、TagInput、Rating、FileUpload、Mention）、浮层（Dialog、AlertDialog、Drawer、Popover、DropdownMenu、ContextMenu、Toast）、折叠与导航（Collapsible、Accordion、Tabs）、数据展示（Tree、VirtualList、InfiniteScroll、Cascader、TreeSelect）。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/css/docs.css?v=bdb58d5e">
+</head>
+<body class="home">
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark"><img class="brand-logo" src="./assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="./index.html" class="active">概览</a>
+      <a href="./guide/installation.html" class="">指南</a>
+      <a href="./components/switch.html" class="">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.2.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="./index.html" class="active">概览 <span class="v">↗</span></a>
+    <a href="./guide/installation.html" class="">安装与引入</a>
+    <a href="./guide/styling.html" class="">自定义样式</a>
+    <a href="./guide/changelog.html" class="">更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="./components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="./components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="./components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="./components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="./components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+          <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">React · Headless · TypeScript</span>
+      <h1>交互逻辑归我们，<br><em>界面归你。</em></h1>
+      <p class="lead">一个不带任何默认样式的 React 组件库。从开关、单选、多选、输入与弹出层，到下拉、滑块、验证码、评分与文件上传，只负责状态与交互，把每一像素的界面决定权留给你的设计系统。</p>
+      <div class="install">
+        <span class="prompt">$</span>
+        <code>npm install --save react-handless-ui</code>
+        <button class="copy-btn" data-copy="self" type="button">复制</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="./guide/installation.html">阅读文档 →</a>
+        <a class="btn" href="./components/switch.html">浏览组件</a>
+      </div>
+      <div class="hero-meta">
+        <span><i></i>5 个组件</span>
+        <span><i></i>0 行默认 CSS</span>
+        <span><i></i>TypeScript 类型</span>
+        <span><i></i>MIT License</span>
+      </div>
+    </div>
+    <div class="hero-demo demo-skin">
+      <div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">preview / switch</span></div>
+    <div class="frame-body demo-skin">
+      <div data-demo="switch"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Why headless</span>
+        <h2>样式是你的事，<br>交互是我们的。</h2>
+      </div>
+      <p>传统的 UI 库把结构和皮肤绑在一起，改一个圆角就要覆盖十几条选择器。这里反过来：组件只渲染语义标签与状态 class，你用任意 CSS 方案接管外观。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="num">01 / Zero style</span>
+        <h3>零默认样式</h3>
+        <p>不注入任何 CSS，不污染全局选择器。Tailwind、CSS Modules、原生 SCSS 或 styled-components 都能直接作用。</p>
+        <code>import "react-handless-ui"</code>
+      </div>
+      <div class="feature">
+        <span class="num">02 / State as class</span>
+        <h3>状态写在 class 上</h3>
+        <p>开关的 <code>on / off</code>、单选的 <code>checked / unchecked</code> 会直接以 class 形式输出，样式只需跟随状态。</p>
+        <code>.ui-switch.on { }</code>
+      </div>
+      <div class="feature">
+        <span class="num">03 / Composable</span>
+        <h3>用组合代替配置</h3>
+        <p>Group 与 Item 通过 React Context 通信，不堆叠几十个 props。要新形态？组合现有组件即可。</p>
+        <code>&lt;UiRadioGroup&gt;</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Components</span>
+        <h2>三十个组件，<br>按用途分成五类。</h2>
+      </div>
+      <p>按基础控件、表单控件、浮层、折叠与导航、数据展示分成五类。每个组件都有交互演示、完整 Props 说明、真实渲染结构与样式示例，复制即用。</p>
+    </div>
+        <div class="comp-group">
+      <div class="comp-group-head"><h3>基础控件</h3><span class="count">05</span><span class="rule"></span></div>
+      <div class="component-grid">
+      <a class="comp-card" href="./components/switch.html">
+        <span class="idx">01 / SWITCH</span>
+        <h3>Switch <span class="zh">开关</span></h3>
+        <p>布尔状态的双态切换</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/radio.html">
+        <span class="idx">02 / RADIO</span>
+        <h3>Radio <span class="zh">单选</span></h3>
+        <p>在互斥选项中选择一个</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/check.html">
+        <span class="idx">03 / CHECK</span>
+        <h3>Check <span class="zh">多选</span></h3>
+        <p>在若干选项中选择多个</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/input.html">
+        <span class="idx">04 / INPUT</span>
+        <h3>Input <span class="zh">输入框</span></h3>
+        <p>带格式化与过滤的文本输入</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/popup.html">
+        <span class="idx">05 / POPUP</span>
+        <h3>Popup <span class="zh">弹出层</span></h3>
+        <p>全屏遮罩与淡入淡出</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group"><div class="comp-group"><div class="comp-group"><div class="comp-group">
+</main>
+
+
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="./index.html"><span class="brand-mark"><img class="brand-logo" src="./assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="./guide/installation.html">安装与引入</a>
+      <a href="./guide/styling.html">自定义样式</a>
+      <a href="./guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="./components/switch.html">Switch 开关</a>
+      <a href="./components/radio.html">Radio 单选</a>
+      <a href="./components/check.html">Check 多选</a>
+      <a href="./components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.2.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="./assets/js/docs.js?v=bdb58d5e"></script>
+<script src="./assets/js/runtime.js" data-base="./" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

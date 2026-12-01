@@ -1,0 +1,117 @@
+<!--meta {"title": "Popup 弹出层 · react-handless-ui 文档", "desc": "Popup 弹出层：一层固定定位的全屏节点，提供遮罩、层级与 300ms 淡入淡出。内容是空的，长什么样由你决定。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Popup 弹出层</span></div>
+<div class="doc-head">
+  <span class="idx">05 / POPUP</span>
+  <h1>Popup<span>弹出层</span></h1>
+  <p>一层固定定位的全屏节点，提供遮罩、层级与 300ms 淡入淡出。内容是空的，长什么样由你决定。</p>
+  <div class="tags"><span class="tag cat">基础控件</span><span class="tag accent">v0.2.0</span><span class="tag ">全屏遮罩</span><span class="tag ">300ms 过渡</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="popup"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再用受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">popup.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiPopup } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Confirm() {
+<span class="ln">5</span>    const [open, setOpen] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;&gt;
+<span class="ln">9</span>            &lt;button onClick={() =&gt; setOpen(true)}&gt;打开&lt;/button&gt;
+<span class="ln">10</span>
+<span class="ln">11</span>            &lt;UiPopup value={open} onClick={() =&gt; setOpen(false)}&gt;
+<span class="ln">12</span>                &lt;div className="modal" onClick={event =&gt; event.stopPropagation()}&gt;
+<span class="ln">13</span>                    &lt;h3&gt;确认提交？&lt;/h3&gt;
+<span class="ln">14</span>                    &lt;button onClick={() =&gt; setOpen(false)}&gt;好的&lt;/button&gt;
+<span class="ln">15</span>                &lt;/div&gt;
+<span class="ln">16</span>            &lt;/UiPopup&gt;
+<span class="ln">17</span>        &lt;/&gt;
+<span class="ln">18</span>    );
+<span class="ln">19</span>}</code></pre>
+</div>
+</section>
+
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">boolean</td><td class="req">false</td><td>是否显示。为 true 时 display: block 并渐显，为 false 时渐隐后置 none。</td></tr>
+<tr><td class="name">onClick</td><td class="type">() =&gt; void</td><td class="req">—</td><td>点击遮罩层触发。通常在这里关闭弹层。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>弹层内容，完全自定义。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签与状态 class。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-popup class="ui-popup" style="position: fixed; inset: 0; z-index: 9999999; opacity: 1;"&gt;
+<span class="ln">2</span>    …你的内容…
+<span class="ln">3</span>&lt;/ui-popup&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">popup.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-popup {
+<span class="ln">2</span>  background: rgba(15, 17, 21, .55);
+<span class="ln">3</span>  backdrop-filter: blur(8px);
+<span class="ln">4</span>}
+<span class="ln">5</span>
+<span class="ln">6</span>/* 内容居中由你控制 */
+<span class="ln">7</span>.modal {
+<span class="ln">8</span>  position: absolute;
+<span class="ln">9</span>  left: 50%;
+<span class="ln">10</span>  top: 50%;
+<span class="ln">11</span>  transform: translate(-50%, -50%);
+<span class="ln">12</span>  width: min(420px, calc(100% - 40px));
+<span class="ln">13</span>  padding: 28px;
+<span class="ln">14</span>  border-radius: 16px;
+<span class="ln">15</span>  background: #fff;
+<span class="ln">16</span>  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .4);
+<span class="ln">17</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>点击会冒泡</h4><p>事件绑定在根节点，点击内容区同样会触发 onClick。需要阻止关闭时，在内容容器上 stopPropagation。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>层级固定</h4><p>z-index 固定为 9999999，通常足够覆盖业务弹层；若仍有遮挡，请检查父级是否创建了新的层叠上下文。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>关闭动画</h4><p>value 变为 false 后先渐隐，300ms 后才设置 display: none；不要在此期间强制卸载节点。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+  <div class="callout">
+    <span class="bar"></span>
+    <div class="body"><h4>使用前请了解</h4><p>弹出层未内置焦点锁定与 Esc 关闭。作为对话框使用时，建议自行补充 role="dialog"、aria-modal、Esc 键处理与焦点回收。</p></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="input.html"><span class="dir">← 上一篇</span><span class="name">Input 输入框</span></a>
+  <a class="next" href="select.html"><span class="dir">下一篇 →</span><span class="name">Select 下拉选择</span></a>
+</div>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch 开关 · react-handless-ui 文档</title>
+<meta name="description" content="Switch 开关：一个表示布尔状态的开关。点击时切换内部状态，并通过 onChange 把新值交回你的组件。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=bdb58d5e">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.2.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+    <a href="../guide/changelog.html" class="">更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="active">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+          <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Switch 开关</span></div>
+<div class="doc-head">
+  <span class="idx">01 / SWITCH</span>
+  <h1>Switch<span>开关</span></h1>
+  <p>一个表示布尔状态的开关。点击时切换内部状态，并通过 onChange 把新值交回你的组件。</p>
+  <div class="tags"><span class="tag cat">基础控件</span><span class="tag accent">v0.1.0</span><span class="tag ">受控 / 半受控</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="switch"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再用受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">switch.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiSwitch } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function NightMode() {
+<span class="ln">5</span>    const [on, setOn] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiSwitch value={on} onChange={next =&gt; setOn(next)}&gt;
+<span class="ln">9</span>            夜间模式
+<span class="ln">10</span>        &lt;/UiSwitch&gt;
+<span class="ln">11</span>    );
+<span class="ln">12</span>}</code></pre>
+</div>
+</section>
+
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">boolean</td><td class="req">false</td><td>开关当前状态。变化时会同步到组件内部。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(next: boolean) =&gt; void</td><td class="req">—</td><td>点击或键盘切换后触发，参数为切换后的值。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用后不响应点击与键盘，根元素追加 <code>disabled</code> class 并输出 <code>aria-disabled</code>。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。图标开关这类没有可见文案的场景必须传。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>渲染在 <ui-switch> 内部的内容，通常放文案或图标。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签与状态 class。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-switch
+<span class="ln">2</span>  class="ui-switch on"
+<span class="ln">3</span>  role="switch"
+<span class="ln">4</span>  aria-checked="true"
+<span class="ln">5</span>  tabindex="0"
+<span class="ln">6</span>  data-state="on"
+<span class="ln">7</span>&gt;夜间模式&lt;/ui-switch&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">switch.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-switch {
+<span class="ln">2</span>  display: inline-flex;
+<span class="ln">3</span>  align-items: center;
+<span class="ln">4</span>  width: 46px;
+<span class="ln">5</span>  height: 26px;
+<span class="ln">6</span>  padding: 3px;
+<span class="ln">7</span>  border-radius: 999px;
+<span class="ln">8</span>  background: #d9dde5;
+<span class="ln">9</span>  cursor: pointer;
+<span class="ln">10</span>  transition: background .2s ease;
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ui-switch.on { background: #2b4bf2; }
+<span class="ln">14</span>
+<span class="ln">15</span>.ui-switch::after {
+<span class="ln">16</span>  content: "";
+<span class="ln">17</span>  width: 20px;
+<span class="ln">18</span>  height: 20px;
+<span class="ln">19</span>  border-radius: 50%;
+<span class="ln">20</span>  background: #fff;
+<span class="ln">21</span>  transition: transform .2s ease;
+<span class="ln">22</span>}
+<span class="ln">23</span>
+<span class="ln">24</span>.ui-switch.on::after { transform: translateX(20px); }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>点击节流</h4><p>组件对点击做了节流处理，快速连点不会产生抖动式的多次 onChange。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>状态同步</h4><p>value 变化会同步组件内部状态；若父组件不更新 value，组件仍会在本地完成切换。class 与 <code>aria-checked</code> 永远同步，不会出现「看上是开、读屏是关」。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>根元素带 <code>role="switch"</code>、<code>aria-checked</code> 与 <code>tabindex="0"</code>；<kbd>Space</kbd> 与 <kbd>Enter</kbd> 均可切换，焦点可 Tab 到达。禁用时输出 <code>aria-disabled="true"</code> 并移出 Tab 序列。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>可访问名称。纯图标开关请传 <code>ariaLabel</code>，不要依赖内部 DOM 的文案被朗读。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="../index.html"><span class="dir">← 返回</span><span class="name">概览</span></a>
+  <a class="next" href="radio.html"><span class="dir">下一篇 →</span><span class="name">Radio 单选</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.2.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=bdb58d5e"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

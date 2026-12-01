@@ -1,0 +1,199 @@
+<!--meta {"title": "自定义样式 · react-handless-ui 文档", "desc": "理解 react-handless-ui 的状态类名契约，为 Switch、Radio、Check、Input、Popup 编写你自己的样式。", "section": "guide", "demos": false}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>自定义样式</span></div>
+<div class="doc-head">
+  <span class="idx">GUIDE 02</span>
+  <h1>自定义样式</h1>
+  <p>这是本库最重要的一页：理解状态 class 的契约，你就能在十分钟内做出任何设计语言的控件。</p>
+</div>
+<section class="doc-section" style="padding-top:0" id="contract">
+  <h2><span class="n">01</span>状态类名契约</h2>
+  <p>无头组件不携带样式，但会把内部状态以 class 的形式暴露在根元素上。样式系统只需针对这些 class 编写规则。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;!-- Switch：开启 / 关闭 --&gt;
+<span class="ln">2</span>&lt;ui-switch class="ui-switch on"&gt;…&lt;/ui-switch&gt;
+<span class="ln">3</span>&lt;ui-switch class="ui-switch off"&gt;…&lt;/ui-switch&gt;
+<span class="ln">4</span>
+<span class="ln">5</span>&lt;!-- Radio：选中 / 未选 --&gt;
+<span class="ln">6</span>&lt;ui-radio class="ui-radio checked"&gt;…&lt;/ui-radio&gt;
+<span class="ln">7</span>&lt;ui-radio class="ui-radio unchecked"&gt;…&lt;/ui-radio&gt;
+<span class="ln">8</span>
+<span class="ln">9</span>&lt;!-- Check：选中 / 未选 --&gt;
+<span class="ln">10</span>&lt;ui-check class="ui-check checked"&gt;…&lt;/ui-check&gt;
+<span class="ln">11</span>
+<span class="ln">12</span>&lt;!-- 容器 --&gt;
+<span class="ln">13</span>&lt;ui-radio-group class="ui-radio-group"&gt;…&lt;/ui-radio-group&gt;
+<span class="ln">14</span>&lt;ui-check-group class="ui-check-group"&gt;…&lt;/ui-check-group&gt;
+<span class="ln">15</span>
+<span class="ln">16</span>&lt;!-- 禁用：在状态 class 之后追加 disabled --&gt;
+<span class="ln">17</span>&lt;ui-switch class="ui-switch on disabled" aria-disabled="true"&gt;…&lt;/ui-switch&gt;
+<span class="ln">18</span>&lt;ui-radio class="ui-radio checked disabled" aria-disabled="true"&gt;…&lt;/ui-radio&gt;
+<span class="ln">19</span>&lt;ui-check class="ui-check unchecked disabled" aria-disabled="true"&gt;…&lt;/ui-check&gt;</code></pre>
+</div>
+  <p style="margin-top:16px">不要给状态 class 写 <code>!important</code>，也不要依赖内部 DOM 顺序——只约定根元素与状态，升级时最安全。</p>
+  <p>v0.3.0 起的三十个组件沿用同一套契约：根元素统一是 <code>ui-组件名</code>，内部结构固定（如 <code>ui-select-trigger</code>、<code>ui-dialog-content</code>、<code>ui-tabs-panel</code>），状态则是独立的状态 class：<code>open</code> / <code>checked</code> / <code>selected</code> / <code>expanded</code> / <code>active</code> / <code>disabled</code>。侧边栏把这三十个组件分成基础控件、表单控件、浮层、折叠与导航、数据展示五类，每个组件页的「结构」一节都列出了完整的元素与状态类，照着写 CSS 即可。</p>
+</section>
+
+<section class="doc-section" id="switch">
+  <h2><span class="n">02</span>把 Switch 做成 iOS 风格</h2>
+  <div class="code ">
+  <div class="code-head"><span class="file">switch.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-switch {
+<span class="ln">2</span>  display: inline-flex;
+<span class="ln">3</span>  align-items: center;
+<span class="ln">4</span>  width: 46px;
+<span class="ln">5</span>  height: 26px;
+<span class="ln">6</span>  padding: 3px;
+<span class="ln">7</span>  border-radius: 999px;
+<span class="ln">8</span>  background: #d9dde5;
+<span class="ln">9</span>  cursor: pointer;
+<span class="ln">10</span>  transition: background .2s ease;
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ui-switch.on {
+<span class="ln">14</span>  background: #34c759;
+<span class="ln">15</span>}
+<span class="ln">16</span>
+<span class="ln">17</span>.ui-switch::after {
+<span class="ln">18</span>  content: "";
+<span class="ln">19</span>  width: 20px;
+<span class="ln">20</span>  height: 20px;
+<span class="ln">21</span>  border-radius: 50%;
+<span class="ln">22</span>  background: #fff;
+<span class="ln">23</span>  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+<span class="ln">24</span>  transition: transform .2s ease;
+<span class="ln">25</span>}
+<span class="ln">26</span>
+<span class="ln">27</span>.ui-switch.on::after {
+<span class="ln">28</span>  transform: translateX(20px);
+<span class="ln">29</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="radio-check">
+  <h2><span class="n">03</span>Radio 与 Check 的选中态</h2>
+  <p>两者可以通过伪元素画出指示器，选中时只切换伪元素的外观，不改变布局。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">radio-check.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>/* 单选：圆点 */
+<span class="ln">2</span>.ui-radio {
+<span class="ln">3</span>  display: flex;
+<span class="ln">4</span>  align-items: center;
+<span class="ln">5</span>  gap: 10px;
+<span class="ln">6</span>  padding: 8px 0;
+<span class="ln">7</span>  cursor: pointer;
+<span class="ln">8</span>}
+<span class="ln">9</span>
+<span class="ln">10</span>.ui-radio::before {
+<span class="ln">11</span>  content: "";
+<span class="ln">12</span>  width: 18px;
+<span class="ln">13</span>  height: 18px;
+<span class="ln">14</span>  border-radius: 50%;
+<span class="ln">15</span>  border: 1px solid #cbd2dd;
+<span class="ln">16</span>  background: #fff;
+<span class="ln">17</span>  transition: box-shadow .15s ease, border-color .15s ease;
+<span class="ln">18</span>}
+<span class="ln">19</span>
+<span class="ln">20</span>.ui-radio.checked::before {
+<span class="ln">21</span>  border-color: #2b4bf2;
+<span class="ln">22</span>  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 9px #2b4bf2;
+<span class="ln">23</span>}
+<span class="ln">24</span>
+<span class="ln">25</span>/* 多选：方块 + 勾 */
+<span class="ln">26</span>.ui-check {
+<span class="ln">27</span>  display: flex;
+<span class="ln">28</span>  align-items: center;
+<span class="ln">29</span>  gap: 10px;
+<span class="ln">30</span>  padding: 8px 0;
+<span class="ln">31</span>  cursor: pointer;
+<span class="ln">32</span>}
+<span class="ln">33</span>
+<span class="ln">34</span>.ui-check::before {
+<span class="ln">35</span>  content: "";
+<span class="ln">36</span>  width: 18px;
+<span class="ln">37</span>  height: 18px;
+<span class="ln">38</span>  border-radius: 5px;
+<span class="ln">39</span>  border: 1px solid #cbd2dd;
+<span class="ln">40</span>  background: #fff;
+<span class="ln">41</span>}
+<span class="ln">42</span>
+<span class="ln">43</span>.ui-check.checked::before {
+<span class="ln">44</span>  border-color: #2b4bf2;
+<span class="ln">45</span>  background: #2b4bf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3.4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center / 12px no-repeat;
+<span class="ln">46</span>}</code></pre>
+</div>
+  <div class="callout" style="margin-top:20px">
+    <span class="bar"></span>
+    <div class="body">
+      <h4>选中态是"根元素上的 class"</h4>
+      <p>不要用 <code>:checked</code>——组件的根元素是 <code>&lt;ui-radio&gt;</code>，并非原生 input。基于 <code>.checked</code> 编写规则才能正确响应。</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="layout">
+  <h2><span class="n">04</span>布局与组合</h2>
+  <p>Group 元素默认是块级自定义标签，直接给容器加 flex 或 grid 即可实现横向排列。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">layout.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-radio-group {
+<span class="ln">2</span>  display: grid;
+<span class="ln">3</span>  gap: 8px;
+<span class="ln">4</span>}
+<span class="ln">5</span>
+<span class="ln">6</span>/* 把选项做成卡片 */
+<span class="ln">7</span>.demo-skin .ui-radio.checked .plan {
+<span class="ln">8</span>  border-color: #c8d0ff;
+<span class="ln">9</span>  background: #eef1ff;
+<span class="ln">10</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="input-popup">
+  <h2><span class="n">05</span>Input 与 Popup</h2>
+  <p>Input 渲染原生 <code>&lt;input class="ui-input"&gt;</code>，可直接使用 <code>:focus</code>、<code>::placeholder</code>。Popup 是一层 fixed 全屏节点，内容样式全部由你决定。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">input-popup.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-input {
+<span class="ln">2</span>  height: 44px;
+<span class="ln">3</span>  padding: 0 14px;
+<span class="ln">4</span>  border: 1px solid #d5d9e2;
+<span class="ln">5</span>  border-radius: 10px;
+<span class="ln">6</span>  font: inherit;
+<span class="ln">7</span>  outline: none;
+<span class="ln">8</span>}
+<span class="ln">9</span>
+<span class="ln">10</span>.ui-input:focus {
+<span class="ln">11</span>  border-color: #2b4bf2;
+<span class="ln">12</span>  box-shadow: 0 0 0 3px #eef1ff;
+<span class="ln">13</span>}
+<span class="ln">14</span>
+<span class="ln">15</span>/* Popup 内容区由你控制 */
+<span class="ln">16</span>.ui-popup .overlay-inner {
+<span class="ln">17</span>  display: grid;
+<span class="ln">18</span>  place-items: center;
+<span class="ln">19</span>  height: 100%;
+<span class="ln">20</span>}</code></pre>
+</div>
+  <div class="callout" style="margin-top:20px">
+    <span class="bar"></span>
+    <div class="body">
+      <h4>点击内容也会触发 onClick</h4>
+      <p>Popup 的点击事件绑定在遮罩根节点上，点击内容区会冒泡。需要"点击内容不关闭"时，在内容容器上调用 <code>event.stopPropagation()</code>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="theming">
+  <h2><span class="n">06</span>主题化建议</h2>
+  <ul>
+    <li>把颜色、圆角、间距抽成 CSS 变量，组件样式只引用变量，切换主题时改一处。</li>
+    <li>用 <code>[data-theme="dark"]</code> 包裹的状态选择器覆盖变量，而不是复制整份组件样式。</li>
+    <li>过渡动画统一放在状态类上（如 <code>.ui-switch.on</code>），不要写在基础规则里，避免首次渲染时闪动。</li>
+    <li>如使用 Tailwind，可在 <code>@layer components</code> 中定义 <code>.ui-switch</code> 等类，保持工具类与组件类顺序可控。</li>
+  </ul>
+  <div class="pager">
+    <a href="installation.html"><span class="dir">← 上一篇</span><span class="name">安装与引入</span></a>
+    <a class="next" href="changelog.html"><span class="dir">下一篇 →</span><span class="name">更新日志</span></a>
+  </div>
+</section>

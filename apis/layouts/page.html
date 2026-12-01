@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{base}}assets/css/docs.css?v={{assetVer}}">
+</head>
+<body{{#if home}} class="home"{{/if}}>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+{{> topbar}}
+{{> mobile}}
+<div class="doc-stage">
+{{preMain}}
+{{#unless home}}<div class="docs-shell">{{/unless}}
+{{> sidebar}}
+{{#if home}}<main id="main">{{else}}<main class="doc-main" id="main">{{/if}}
+{{content}}
+</main>
+{{tocRail}}
+{{#unless home}}</div>{{/unless}}
+</div>
+{{> footer}}
+{{> scripts}}
+</body>
+</html>

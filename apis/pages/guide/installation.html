@@ -1,0 +1,99 @@
+<!--meta {"title": "安装与引入 · react-handless-ui 文档", "desc": "react-handless-ui 的安装方式：npm、按需导入、CDN 直引与 TypeScript 配置。", "section": "guide", "demos": false}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>安装与引入</span></div>
+<div class="doc-head">
+  <span class="idx">GUIDE 01</span>
+  <h1>安装与引入</h1>
+  <p>三种接入方式：包管理器、按需导入与 CDN 直引。选择与你的工程习惯匹配的一种即可。</p>
+</div>
+<section class="doc-section" id="requirements" style="padding-top:0">
+  <h2><span class="n">01</span>环境要求</h2>
+  <ul>
+    <li>React 18 及以上（使用 <code>ReactDOM.createRoot</code> 的新根节点 API）。</li>
+    <li>支持 ESM 的构建工具：Vite、Next.js、Webpack 5、Rspack 等。</li>
+    <li>包本身不依赖任何样式文件，也不需要引入 CSS。</li>
+  </ul>
+</section>
+
+<section class="doc-section" id="package">
+  <h2><span class="n">02</span>使用包管理器</h2>
+  <p>任选其一，安装后从包入口按需导入。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">terminal</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span># npm
+<span class="ln">2</span>npm install --save react-handless-ui
+<span class="ln">3</span>
+<span class="ln">4</span># pnpm
+<span class="ln">5</span>pnpm add react-handless-ui
+<span class="ln">6</span>
+<span class="ln">7</span># yarn
+<span class="ln">8</span>yarn add react-handless-ui</code></pre>
+</div>
+  <div class="code ">
+  <div class="code-head"><span class="file">App.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { UiSwitch, UiRadioGroup, UiRadio } from "react-handless-ui";</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="single">
+  <h2><span class="n">03</span>按单组件引入</h2>
+  <p>包内每个组件都有独立入口，适合只使用一两个组件的项目，避免打包无关代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">App.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import UiSwitch from "react-handless-ui/src/Switch";
+<span class="ln">2</span>import UiRadioGroup from "react-handless-ui/src/RadioGroup";
+<span class="ln">3</span>import UiRadio from "react-handless-ui/src/Radio";</code></pre>
+</div>
+  <div class="callout" style="margin-top:20px">
+    <span class="bar"></span>
+    <div class="body">
+      <h4>关于全局注册</h4>
+      <p>React 没有 <code>app.use()</code> 插件机制，本库也不提供默认插件导出。请始终使用具名导入。</p>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="cdn">
+  <h2><span class="n">04</span>CDN 直接引入</h2>
+  <p>不想接入构建工具时，用 UMD 产物 + 全局变量即可在静态页面里运行。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">index.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;
+<span class="ln">2</span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;
+<span class="ln">3</span>&lt;script src="https://unpkg.com/react-handless-ui/dist/react-handless-ui.iife.js"&gt;&lt;/script&gt;
+<span class="ln">4</span>
+<span class="ln">5</span>&lt;script&gt;
+<span class="ln">6</span>  const { UiSwitch } = ReactHandlessUI; // 全局变量名
+<span class="ln">7</span>&lt;/script&gt;</code></pre>
+</div>
+  <p style="margin-top:16px">注意：UMD 产物要求页面中先存在全局 <code>React</code> 与 <code>ReactDOM</code>，否则组件无法初始化。</p>
+</section>
+
+<section class="doc-section" id="types">
+  <h2><span class="n">05</span>TypeScript</h2>
+  <p>包内含 <code>types/index.d.ts</code>，在 <code>tsconfig.json</code> 开启 <code>moduleResolution: "node"</code> 或 <code>"bundler"</code> 后即可获得提示。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">tsconfig.json</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "compilerOptions": {
+<span class="ln">3</span>    "moduleResolution": "bundler",
+<span class="ln">4</span>    "jsx": "react-jsx",
+<span class="ln">5</span>    "strict": true
+<span class="ln">6</span>  }
+<span class="ln">7</span>}</code></pre>
+</div>
+<p style="margin-top:16px">如果编辑器提示找不到类型，请确认没有在 <code>paths</code> 中把包名指向了源码目录——本库的类型声明位于包根部的 <code>types/</code> 字段。</p>
+</section>
+
+<section class="doc-section" id="faq">
+  <h2><span class="n">06</span>常见问题</h2>
+  <ul>
+    <li><b>为什么组件没有任何外观？</b> 这是设计目标。库只提供行为与状态，样式需要你在项目中定义。</li>
+    <li><b>为什么 DOM 里是 <code>&lt;ui-switch&gt;</code> 而不是 <code>&lt;button&gt;</code>？</b> 无头组件使用自定义标签承载结构与状态，方便你完全接管样式；如需要按钮语义，可在外层封装或替换为原生控件。</li>
+    <li><b>可以在 Next.js Server Component 中使用吗？</b> 组件依赖客户端状态与事件，请在带 <code>"use client"</code> 的组件中使用。</li>
+    <li><b>需要引入 reset.css 吗？</b> 不需要。但自定义标签默认是 <code>display: inline</code>，写样式时显式声明 <code>display</code> 更稳妥。</li>
+  </ul>
+  <div class="pager">
+    <a href="{{base}}index.html"><span class="dir">← 上一篇</span><span class="name">概览</span></a>
+    <a class="next" href="styling.html"><span class="dir">下一篇 →</span><span class="name">自定义样式</span></a>
+  </div>
+</section>

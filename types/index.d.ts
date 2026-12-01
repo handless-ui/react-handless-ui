@@ -1,22 +1,25 @@
-import * as React from 'react'
+import * as React from 'react';
 
-import { SwitchProps } from "./Switch"
-import { RadioProps, RadioGroupProps } from "./Radio"
-import { CheckProps, CheckGroupProps } from "./Check"
-import { PopupProps } from "./Popup"
-import { InputProps } from "./Input"
+import type { SwitchProps } from './Switch';
+import type { RadioProps, RadioGroupProps } from './Radio';
+import type { CheckProps, CheckGroupProps } from './Check';
+import type { PopupProps } from './Popup';
+import type { InputProps } from './Input';
 
-declare module 'react-handless-ui' {
+export const UiSwitch: React.FC<SwitchProps>;
+export const UiRadio: React.FC<RadioProps>;
+export const UiRadioGroup: React.FC<RadioGroupProps>;
+export const UiCheck: React.FC<CheckProps>;
+export const UiCheckGroup: React.FC<CheckGroupProps>;
+export const UiPopup: React.FC<PopupProps>;
+export const UiInput: React.FC<InputProps>;
 
-    class Switch extends React.Component<SwitchProps, any> { }
+export type { SwitchProps } from './Switch';
+export type { RadioProps, RadioGroupProps } from './Radio';
+export type { CheckProps, CheckGroupProps } from './Check';
+export type { PopupProps } from './Popup';
+export type { InputProps } from './Input';
 
-    class Radio extends React.Component<RadioProps, any> { }
-    class RadioGroup extends React.Component<RadioGroupProps, any> { }
+// 脚本标签 / UMD 全局：window.ReactHandlessUI
 
-    class Check extends React.Component<CheckProps, any> { }
-    class CheckGroup extends React.Component<CheckGroupProps, any> { }
-
-    class Popup extends React.Component<PopupProps, any> { }
-
-    class Input extends React.Component<InputProps, any> { }
-}
+export as namespace ReactHandlessUI;

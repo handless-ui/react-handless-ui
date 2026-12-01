@@ -1,0 +1,85 @@
+<!--meta {"title": "更新日志 · react-handless-ui 文档", "desc": "react-handless-ui 的版本更新记录。", "section": "guide", "demos": false}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>更新日志</span></div>
+<div class="doc-head">
+  <span class="idx">GUIDE 03</span>
+  <h1>更新日志</h1>
+  <p>组件的新增与行为调整都会记录在这里。破坏性变更会单独标注。</p>
+</div>
+<div class="release">
+  <div><span class="ver">v0.3.0</span><span class="rel-status draft">待发布</span></div>
+  <div>
+    <ul>
+      <li>修正并完善 <code>types/</code> 类型声明：补齐 Check 单项/组的 <code>value</code> 类型，入口按 <code>Ui</code> 前缀导出组件并开放 Props 类型。</li>
+      <li>无障碍支持：<b>Switch</b> 内置 <code>role="switch"</code> 与 <code>aria-checked</code>，Space / Enter 切换；<b>Radio</b> 组内置 <code>radiogroup</code> 语义、方向键移动并选中、roving tabindex；<b>Check</b> 内置 <code>role="checkbox"</code>，Space / Enter 切换。</li>
+      <li>新增 <code>disabled</code> 支持：组件级与组级禁用，输出 <code>disabled</code> class 与 <code>aria-disabled</code>。</li>
+      <li>修复多选组会就地修改父级 <code>value</code> 数组的问题，<code>onChange</code> 改为回传新数组；子项选中态改由 Group 状态推导。</li>
+      <li>Input 新增 <code>type</code>、<code>id</code>、<code>name</code>、<code>placeholder</code>、<code>disabled</code>、<code>readOnly</code> 与 <code>aria-*</code> 透传。</li>
+      <li>新增 <code>typecheck</code> 脚本，<code>src</code> 与 <code>types</code> 一并校验。</li>
+      <li>新增单元测试（<code>vitest</code> + <code>jsdom</code>）：30 个组件共 84 个用例，覆盖渲染契约、状态 class、ARIA、键盘操作与回调，<code>npm test</code> 一键执行。</li>
+      <li>修复 <b>TreeSelect</b> / <b>Cascader</b> 未传 <code>open</code> 时点击不展开的问题：改为组件内部维护展开状态，传 <code>open</code> 时仍为受控。</li>
+      <li>修复文档演示：<b>TreeSelect</b> / <b>VirtualList</b> / <b>InfiniteScroll</b> 的 <code>data-demo</code> 键与注册键不一致导致预览空白；补齐 VirtualList / InfiniteScroll 演示容器的 <code>display:block</code>，避免自定义元素默认 inline 使高度失效。</li>
+      <li>浮层定位底座新增 <code>--ui-anchor-width</code> CSS 变量，下拉/菜单面板宽度可跟随触发器；文档补充 Dialog / AlertDialog / Drawer 根节点 fixed 规则，修复滚动后遮罩与卡片偏移；examples 补齐选项块级布局、虚拟列表高度与浮层宽度。</li>
+      <li><b>新增功能 · 表单控件</b>：一次补齐 10 个表单类无头组件，全部内置键盘操作与 ARIA，滑块 / 评分 / 文件上传统一走 Pointer Events，PC 与移动端同一套交互。
+        <ul>
+          <li><b>Select</b> 下拉选择：<code>options</code> 数组驱动，面板键盘穿梭、外部点击关闭。</li>
+          <li><b>MultiSelect</b> 下拉多选：选中不关闭面板，<code>onChange</code> 回传新数组。</li>
+          <li><b>Combobox</b> 可输入下拉：真实 <code>input</code> 承载过滤，空结果渲染 <code>role="status"</code>。</li>
+          <li><b>Slider</b> 滑块：单值 / 范围值，定位数据通过 <code>--ui-slider-from</code> / <code>--ui-slider-to</code> 暴露。</li>
+          <li><b>Otp</b> 验证码：N 个真实 <code>input</code>，自动跳格、退格回退、整段粘贴。</li>
+          <li><b>NumberInput</b> 数字输入：真实 <code>input</code> + 加减按钮 + 方向键共用步进与夹紧。</li>
+          <li><b>TagInput</b> 标签输入：回车 / 逗号成词，默认去重并可限制数量。</li>
+          <li><b>Rating</b> 评分：整星 / 半星，指针按位置换算，键盘可调整。</li>
+          <li><b>FileUpload</b> 文件上传队列：点选与拖拽入队，只维护队列与体积校验，不发请求。</li>
+          <li><b>Mention</b> 提及输入：触发符弹出候选，回车 / Tab 把名字插入光标处。</li>
+        </ul>
+      </li>
+      <li><b>新增功能 · 浮层</b>：补齐 7 个浮层类无头组件，全部 Portal 到 body、内置焦点管理与键盘操作，React / Vue 两套实现交互一致。
+        <ul>
+          <li><b>Dialog</b> 对话框：遮罩 + 焦点陷阱，Esc 与点遮罩可关，打开时锁 body 滚动。</li>
+          <li><b>AlertDialog</b> 确认弹窗：<code>role="alertdialog"</code>，Esc 与遮罩都不关闭，必须点面板按钮。</li>
+          <li><b>Drawer</b> 抽屉：<code>right</code> / <code>left</code> / <code>bottom</code> / <code>top</code> 四个方向滑出。</li>
+          <li><b>Popover</b> 气泡浮层：自动翻转定位、点外部与 Esc 关闭，不抢焦点。</li>
+          <li><b>DropdownMenu</b> 下拉菜单：<code>items</code> 数组驱动，roving tabindex，选中后回焦触发器。</li>
+          <li><b>ContextMenu</b> 右键菜单：右键在指针处打开，<kbd>Shift</kbd>+<kbd>F10</kbd> / 菜单键在区域中心打开。</li>
+          <li><b>Toast</b> 轻提示：声明式 <code>open</code> + <code>duration</code>，region 常驻并通过 <code>aria-live</code> 播报。</li>
+        </ul>
+      </li>
+      <li><b>新增功能 · 折叠与数据</b>：补齐 8 个折叠与数据类无头组件，全部内置键盘操作与 ARIA，PC 与移动端同一套交互，长列表与层级数据都有对应方案。
+        <ul>
+          <li><b>Collapsible</b> 折叠面板：触发器 + 可开合内容，<code>aria-expanded</code> / <code>aria-controls</code>。</li>
+          <li><b>Accordion</b> 手风琴：单开 / 多开可选，触发器之间 roving，面板 <code>role="region"</code>。</li>
+          <li><b>Tabs</b> 标签页：横向 / 纵向，方向键移动即切换，tab / tablist / tabpanel 语义齐全。</li>
+          <li><b>Tree</b> 树形选择：层级展开、单选 / 多选，<code>aria-level</code> / <code>aria-expanded</code> / <code>aria-selected</code>。</li>
+          <li><b>VirtualList</b> 虚拟列表：固定行高窗口化，只渲染视口附近的行。</li>
+          <li><b>InfiniteScroll</b> 触底加载：距底部 <code>distance</code> 内触发一次，<code>loading</code> 挡住重复调用。</li>
+          <li><b>Cascader</b> 级联选择：多列联动，选中叶子提交完整路径，支持 <code>changeOnSelect</code>。</li>
+          <li><b>TreeSelect</b> 树形下拉：触发器 + 面板树，点有子节点的行展开、点叶子选中并收起。</li>
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+</div>
+<div class="release">
+  <div><span class="ver">v0.2.0</span><span class="rel-status released">已发布</span></div>
+  <div>
+    <ul>
+      <li>新增 <b>Popup</b> 弹出层：全屏遮罩、300ms 淡入淡出、点击触发关闭回调。</li>
+      <li>新增 <b>Input</b> 输入框：<code>format</code> 失焦格式化与 <code>pipe</code> 输入过滤。</li>
+      <li>补充 <code>types/</code> 下的 TypeScript 类型声明。</li>
+    </ul>
+  </div>
+</div>
+<div class="release">
+  <div><span class="ver">v0.1.0</span><span class="rel-status released">已发布</span></div>
+  <div>
+    <ul>
+      <li>初始版本：<b>RadioGroup / Radio</b>、<b>CheckGroup / Check</b>、<b>Switch</b>。</li>
+      <li>确立无头组件约定：自定义标签 + 状态 class，不附带任何默认样式。</li>
+    </ul>
+  </div>
+</div>
+<div class="pager">
+  <a href="styling.html"><span class="dir">← 上一篇</span><span class="name">自定义样式</span></a>
+  <a class="next" href="{{base}}components/switch.html"><span class="dir">下一篇 →</span><span class="name">Switch 开关</span></a>
+</div>

@@ -1,0 +1,133 @@
+<!--meta {"title": "Radio 单选 · react-handless-ui 文档", "desc": "Radio 单选：在一组互斥选项中选择一个。RadioGroup 持有当前值，Radio 只负责声明自己的 value 与呈现选中态。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Radio 单选</span></div>
+<div class="doc-head">
+  <span class="idx">02 / RADIO</span>
+  <h1>Radio<span>单选</span></h1>
+  <p>在一组互斥选项中选择一个。RadioGroup 持有当前值，Radio 只负责声明自己的 value 与呈现选中态。</p>
+  <div class="tags"><span class="tag cat">基础控件</span><span class="tag accent">v0.1.0</span><span class="tag ">组合式</span><span class="tag ">Context 通信</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="radio"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再用受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">radio.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiRadioGroup, UiRadio } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function PlanPicker() {
+<span class="ln">5</span>    const [plan, setPlan] = useState("pro");
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiRadioGroup value={plan} onChange={next =&gt; setPlan(next)}&gt;
+<span class="ln">9</span>            &lt;UiRadio value="starter"&gt;基础版&lt;/UiRadio&gt;
+<span class="ln">10</span>            &lt;UiRadio value="pro"&gt;专业版&lt;/UiRadio&gt;
+<span class="ln">11</span>            &lt;UiRadio value="team"&gt;团队版&lt;/UiRadio&gt;
+<span class="ln">12</span>        &lt;/UiRadioGroup&gt;
+<span class="ln">13</span>    );
+<span class="ln">14</span>}</code></pre>
+</div>
+</section>
+
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>Group 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>当前选中的值，必须与某个 UiRadio 的 value 一致。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(next: string) =&gt; void</td><td class="req">—</td><td>选中项变化时触发。重复选中同一个值不会再次触发。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>整组禁用，子项继承；根元素追加 <code>disabled</code> class。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>渲染为 <code>role="radiogroup"</code> 的 <code>aria-label</code>。</td></tr>
+<tr><td class="name">name</td><td class="type">string</td><td class="req">—</td><td>透过 Context 下发到每个子项的 <code>name</code> 属性。</td></tr>
+<tr><td class="name">orientation</td><td class="type">"horizontal" | "vertical"</td><td class="req">horizontal</td><td>方向键的方向：横向组用左右，纵向组用上下。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>通常是若干 UiRadio。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="props-item">
+  <h2><span class="n">04</span>Item 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>本选项的值，选中时作为 Group 的 onChange 参数。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>单独禁用本项，会与 Group 的 disabled 取并集。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>选项文案或自定义内容。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">05</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签与状态 class。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-radio-group class="ui-radio-group" role="radiogroup" aria-label="套餐"&gt;
+<span class="ln">2</span>  &lt;ui-radio class="ui-radio checked" role="radio" aria-checked="true" tabindex="0"&gt;专业版&lt;/ui-radio&gt;
+<span class="ln">3</span>  &lt;ui-radio class="ui-radio unchecked" role="radio" aria-checked="false" tabindex="-1"&gt;团队版&lt;/ui-radio&gt;
+<span class="ln">4</span>&lt;/ui-radio-group&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">06</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">radio.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-radio {
+<span class="ln">2</span>  display: flex;
+<span class="ln">3</span>  align-items: center;
+<span class="ln">4</span>  gap: 10px;
+<span class="ln">5</span>  padding: 10px 0;
+<span class="ln">6</span>  cursor: pointer;
+<span class="ln">7</span>}
+<span class="ln">8</span>
+<span class="ln">9</span>.ui-radio::before {
+<span class="ln">10</span>  content: "";
+<span class="ln">11</span>  width: 18px;
+<span class="ln">12</span>  height: 18px;
+<span class="ln">13</span>  flex: none;
+<span class="ln">14</span>  border: 1px solid #cbd2dd;
+<span class="ln">15</span>  border-radius: 50%;
+<span class="ln">16</span>  background: #fff;
+<span class="ln">17</span>}
+<span class="ln">18</span>
+<span class="ln">19</span>.ui-radio.checked::before {
+<span class="ln">20</span>  border-color: #2b4bf2;
+<span class="ln">21</span>  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 9px #2b4bf2;
+<span class="ln">22</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">07</span>注意事项</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>必须放在 Group 内</h4><p>UiRadio 从 UiRadioGroup 的 Context 读取当前值；脱离 Group 使用会直接抛出错误，而不是静默失效。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>重复点击不触发</h4><p>点击已经选中的选项不会再次调用 onChange，避免无意义的状态更新。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>roving tabindex</h4><p>整组只有一个 Tab 落点（选中项，没选中时为第一项），其余项 <code>tabindex="-1"</code>，用方向键在组内移动——和原生 radio 的手感一致。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">08</span>无障碍说明</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>Group 输出 <code>role="radiogroup"</code>，子项输出 <code>role="radio"</code> 与 <code>aria-checked</code>；<kbd>←</kbd><kbd>→</kbd>（纵向组为 <kbd>↑</kbd><kbd>↓</kbd>）移动焦点并同步选中，<kbd>Home</kbd><kbd>End</kbd> 跳到首尾，<kbd>Space</kbd><kbd>Enter</kbd> 选中当前项。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>整组的可访问名称：传 <code>ariaLabel</code>，或在外层用 <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> 组织。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="switch.html"><span class="dir">← 上一篇</span><span class="name">Switch 开关</span></a>
+  <a class="next" href="check.html"><span class="dir">下一篇 →</span><span class="name">Check 多选</span></a>
+</div>

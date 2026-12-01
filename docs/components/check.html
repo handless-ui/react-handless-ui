@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check 多选 · react-handless-ui 文档</title>
+<meta name="description" content="Check 多选：在若干选项中自由选择多个。Group 维护一个字符串数组，Check 声明自己的值，选中状态同样以 class 输出。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=bdb58d5e">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.2.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+    <a href="../guide/changelog.html" class="">更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="active">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+          <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Check 多选</span></div>
+<div class="doc-head">
+  <span class="idx">03 / CHECK</span>
+  <h1>Check<span>多选</span></h1>
+  <p>在若干选项中自由选择多个。Group 维护一个字符串数组，Check 声明自己的值，选中状态同样以 class 输出。</p>
+  <div class="tags"><span class="tag cat">基础控件</span><span class="tag accent">v0.1.0</span><span class="tag ">数组值</span><span class="tag ">组合式</span><span class="tag ">键盘 + ARIA</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">Group 属性</a>
+<a href="#props-item">Item 属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="check"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再用受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">check.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiCheckGroup, UiCheck } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Interests() {
+<span class="ln">5</span>    const [values, setValues] = useState(["design"]);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiCheckGroup value={values} onChange={next =&gt; setValues(next)}&gt;
+<span class="ln">9</span>            &lt;UiCheck value="design"&gt;设计&lt;/UiCheck&gt;
+<span class="ln">10</span>            &lt;UiCheck value="code"&gt;工程&lt;/UiCheck&gt;
+<span class="ln">11</span>            &lt;UiCheck value="writing"&gt;写作&lt;/UiCheck&gt;
+<span class="ln">12</span>        &lt;/UiCheckGroup&gt;
+<span class="ln">13</span>    );
+<span class="ln">14</span>}</code></pre>
+</div>
+</section>
+
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>Group 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string[]</td><td class="req">[]</td><td>当前选中的值集合。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(next: string[]) =&gt; void</td><td class="req">—</td><td>任一选项变化时触发，参数是一个新数组（不是原数组引用）。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>整组禁用，子项继承；根元素追加 <code>disabled</code> class。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>渲染为 <code>role="group"</code> 的 <code>aria-label</code>。</td></tr>
+<tr><td class="name">name</td><td class="type">string</td><td class="req">—</td><td>透过 Context 下发到每个子项的 <code>name</code> 属性。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>通常是若干 UiCheck。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="props-item">
+  <h2><span class="n">04</span>Item 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>本选项的值，加入或移出 Group 的数组。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>单独禁用本项，会与 Group 的 disabled 取并集。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>选项文案或自定义内容。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">05</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签与状态 class。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-check-group class="ui-check-group" role="group" aria-label="兴趣"&gt;
+<span class="ln">2</span>  &lt;ui-check class="ui-check checked" role="checkbox" aria-checked="true" tabindex="0"&gt;设计&lt;/ui-check&gt;
+<span class="ln">3</span>  &lt;ui-check class="ui-check unchecked" role="checkbox" aria-checked="false" tabindex="0"&gt;工程&lt;/ui-check&gt;
+<span class="ln">4</span>&lt;/ui-check-group&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">06</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">check.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-check {
+<span class="ln">2</span>  display: flex;
+<span class="ln">3</span>  align-items: center;
+<span class="ln">4</span>  gap: 10px;
+<span class="ln">5</span>  padding: 10px 0;
+<span class="ln">6</span>  cursor: pointer;
+<span class="ln">7</span>}
+<span class="ln">8</span>
+<span class="ln">9</span>.ui-check::before {
+<span class="ln">10</span>  content: "";
+<span class="ln">11</span>  width: 18px;
+<span class="ln">12</span>  height: 18px;
+<span class="ln">13</span>  flex: none;
+<span class="ln">14</span>  border: 1px solid #cbd2dd;
+<span class="ln">15</span>  border-radius: 5px;
+<span class="ln">16</span>  background: #fff;
+<span class="ln">17</span>}
+<span class="ln">18</span>
+<span class="ln">19</span>.ui-check.checked::before {
+<span class="ln">20</span>  border-color: #2b4bf2;
+<span class="ln">21</span>  background: #2b4bf2;
+<span class="ln">22</span>  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.8 9 10 3.4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+<span class="ln">23</span>  background-size: 12px;
+<span class="ln">24</span>  background-position: center;
+<span class="ln">25</span>  background-repeat: no-repeat;
+<span class="ln">26</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">07</span>注意事项</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不会修改你的数组</h4><p>Group 在切换时会生成新数组再通过 onChange 回传，传入的 <code>value</code> 数组不会被 <code>splice</code> / <code>push</code> 就地改写，可以安全地与其他组件共享同一份数据。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>初始值</h4><p>建议直接传入数组字面量并在更新时替换。Group 会按内容比较，内容相同不会反复写入内部状态。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>值必须唯一</h4><p>同一个 Group 内不要出现重复 value，否则选中态会互相干扰。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">08</span>无障碍说明</h2>
+  <div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>Group 输出 <code>role="group"</code>，子项输出 <code>role="checkbox"</code> 与 <code>aria-checked</code>；每个子项都可 Tab 到达，<kbd>Space</kbd><kbd>Enter</kbd> 切换。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>整组的可访问名称：传 <code>ariaLabel</code>，或在外层用 <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> 组织。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="radio.html"><span class="dir">← 上一篇</span><span class="name">Radio 单选</span></a>
+  <a class="next" href="input.html"><span class="dir">下一篇 →</span><span class="name">Input 输入框</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.2.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=bdb58d5e"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

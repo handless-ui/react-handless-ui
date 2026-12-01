@@ -9,8 +9,13 @@
   "jsdelivr": "./dist/react-handless-ui.iife.js",
   "sideEffects": false,
   "scripts": {
+    "docs": "node apis/build.mjs",
+    "docs:dev": "node apis/build.mjs --serve",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit --moduleResolution bundler --module esnext --target es2022 types/index.d.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "type": "module",
   "repository": {
@@ -33,12 +38,18 @@
   },
   "homepage": "https://github.com/handless-ui/react-handless-ui#readme",
   "devDependencies": {
+    "@oipage/cli": "^0.3.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^26.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "vite": "^5.3.5"
+    "typescript": "^5.6.3",
+    "vite": "^5.3.5",
+    "vitest": "^3.2.7"
   },
   "dependencies": {
-    "oipage": "^1.0.0"
+    "oipage": "^2.1.0"
   }
 }
