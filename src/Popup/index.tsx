@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
+import type { PopupProps } from "../../types/Popup"
 
-export default function UiPopup(props) {
+export default function UiPopup(props: PopupProps) {
   let slots = React.Children.toArray(props.children);
 
   let [display, setDisplay] = useState(false);
