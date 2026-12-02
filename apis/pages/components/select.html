@@ -1,0 +1,133 @@
+<!--meta {"title": "Select 下拉选择 · react-handless-ui 文档", "desc": "Select 下拉选择：options 数组驱动，点开列出候选，选中后回传 value。开关状态、键盘穿梭、外部点击关闭都由组件处理。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Select 下拉选择</span></div>
+<div class="doc-head">
+  <span class="idx">06 / SELECT</span>
+  <h1>Select<span>下拉选择</span></h1>
+  <p>下拉选择：options 数组驱动，点开列出候选，选中后回传 value。开关状态、键盘穿梭、外部点击关闭都由组件处理。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">列表可键盘穿梭</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="select"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">select.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiSelect } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const cities = [
+<span class="ln">5</span>    { value: "nj", label: "南京" },
+<span class="ln">6</span>    { value: "sh", label: "上海" },
+<span class="ln">7</span>    { value: "bj", label: "北京", disabled: true }
+<span class="ln">8</span>];
+<span class="ln">9</span>
+<span class="ln">10</span>function CityPicker() {
+<span class="ln">11</span>    const [city, setCity] = useState("nj");
+<span class="ln">12</span>
+<span class="ln">13</span>    return (
+<span class="ln">14</span>        &lt;UiSelect
+<span class="ln">15</span>            ariaLabel="城市"
+<span class="ln">16</span>            value={city}
+<span class="ln">17</span>            options={cities}
+<span class="ln">18</span>            onChange={next =&gt; setCity(next)}
+<span class="ln">19</span>        /&gt;
+<span class="ln">20</span>    );
+<span class="ln">21</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">options</td><td class="type">SelectOption[]</td><td class="req">[]</td><td>选项列表，组件内部据此渲染 <code>ui-select-item</code>。</td></tr>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>当前选中的值。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: string) =&gt; void</td><td class="req">—</td><td>选中某一项时触发。</td></tr>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>受控展开状态；不传则由组件内部维护。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&gt; void</td><td class="req">—</td><td>展开状态变化时触发。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用后不展开，触发器追加 <code>disabled</code> class 并输出 <code>aria-disabled</code>。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">'请选择'</td><td>没有选中项时的占位文案。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称，没有可见 label 时传。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>自定义触发器内容，不传则显示选中项文案。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-select class="ui-select open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-select-trigger class="ui-select-trigger filled"
+<span class="ln">3</span>    role="combobox" aria-haspopup="listbox"
+<span class="ln">4</span>    aria-expanded="true" aria-controls="list"
+<span class="ln">5</span>    aria-activedescendant="list-item-0"
+<span class="ln">6</span>    aria-label="城市" tabindex="0"&gt;南京&lt;/ui-select-trigger&gt;
+<span class="ln">7</span>  &lt;ui-select-content class="ui-select-content" id="list"
+<span class="ln">8</span>    role="listbox" data-placement="bottom-start"&gt;
+<span class="ln">9</span>    &lt;ui-select-item id="list-item-0" class="ui-select-item selected active"
+<span class="ln">10</span>      role="option" aria-selected="true" data-state="selected"&gt;南京&lt;/ui-select-item&gt;
+<span class="ln">11</span>    &lt;ui-select-item id="list-item-1" class="ui-select-item unselected"
+<span class="ln">12</span>      role="option" aria-selected="false" data-state="unselected"&gt;上海&lt;/ui-select-item&gt;
+<span class="ln">13</span>  &lt;/ui-select-content&gt;
+<span class="ln">14</span>&lt;/ui-select&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">select.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-select { position: relative; width: 220px; }
+<span class="ln">2</span>.ui-select-trigger {
+<span class="ln">3</span>  display: flex; align-items: center; justify-content: space-between;
+<span class="ln">4</span>  height: 40px; padding: 0 12px; border: 1px solid @LINE;
+<span class="ln">5</span>  border-radius: 10px; background: @CARD; cursor: pointer;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-select-trigger::after { content: "▾"; color: @INK3; }
+<span class="ln">8</span>.ui-select.open .ui-select-trigger { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">9</span>.ui-select-content {
+<span class="ln">10</span>  min-width: var(--ui-anchor-width, 100%); padding: 6px; border: 1px solid @LINE;
+<span class="ln">11</span>  border-radius: 10px; background: @CARD; box-shadow: 0 12px 28px rgba(15,17,21,.12);
+<span class="ln">12</span>}
+<span class="ln">13</span>.ui-select-item { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+<span class="ln">14</span>.ui-select-item.active { background: @AS; }
+<span class="ln">15</span>.ui-select-item.selected { color: @A; font-weight: 600; }
+<span class="ln">16</span>.ui-select-item.disabled { opacity: .5; cursor: not-allowed; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>面板不 Portal</h4><p>候选面板渲染在 <code>ui-select</code> 内部，用 <code>position: fixed</code> 定位。祖先元素若有 <code>transform</code> / <code>filter</code>，固定定位会以该祖先为参照，必要时给面板换层级容器。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>和 Input 的分工</h4><p>触发器是 <code>role="combobox"</code> 的自定义标签，不接受输入。需要边输边过滤，用 Combobox。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>空面板</h4><p>options 为空时仍可展开，只是没有选项；需要提示文案请在业务层判断。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器带 <code>role="combobox"</code>、<code>aria-haspopup</code>、<code>aria-expanded</code>、<code>aria-controls</code> 与 <code>aria-activedescendant</code>；<kbd>↑</kbd><kbd>↓</kbd> 穿梭、<kbd>Home</kbd><kbd>End</kbd> 跳首尾、<kbd>Enter</kbd> 选中、<kbd>Esc</kbd> 关闭、<kbd>Tab</kbd> 收起并离开；选项为 <code>role="option"</code> + <code>aria-selected</code>，禁用项跳过。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>可访问名称：没有可见 label 时传 <code>ariaLabel</code>。触发器上的可见文案会一起被朗读，文案过长时建议用 <code>ariaLabel</code> 收窄。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="input.html"><span class="dir">← 上一篇</span><span class="name">Popup 弹出层</span></a>
+  <a class="next" href="multiselect.html"><span class="dir">下一篇 →</span><span class="name">MultiSelect 下拉多选</span></a>
+</div>

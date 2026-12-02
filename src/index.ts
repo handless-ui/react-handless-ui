@@ -5,9 +5,12 @@ import UiCheck from "./Check";
 import UiSwitch from "./Switch";
 import UiPopup from "./Popup";
 import UiInput from "./Input";
+import UiSelect from "./Select";
+import UiMultiSelect from "./MultiSelect";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
-    UiSwitch, UiPopup, UiInput
+    UiSwitch, UiPopup, UiInput, UiSelect,
+    UiMultiSelect
 };
