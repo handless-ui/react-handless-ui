@@ -9,10 +9,13 @@ import UiSelect from "./Select";
 import UiMultiSelect from "./MultiSelect";
 import UiCombobox from "./Combobox";
 import UiSlider from "./Slider";
+import UiOtp from "./Otp";
+import UiNumberInput from "./NumberInput";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
     UiSwitch, UiPopup, UiInput, UiSelect,
-    UiMultiSelect, UiCombobox, UiSlider
+    UiMultiSelect, UiCombobox, UiSlider, UiOtp,
+    UiNumberInput
 };

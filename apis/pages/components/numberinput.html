@@ -1,0 +1,128 @@
+<!--meta {"title": "NumberInput 数字输入 · react-handless-ui 文档", "desc": "NumberInput 数字输入：真实 input 承载输入，加减按钮与键盘共用同一套步进逻辑，支持最小/最大值与小数精度。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>NumberInput 数字输入</span></div>
+<div class="doc-head">
+  <span class="idx">11 / NUMBERINPUT</span>
+  <h1>NumberInput<span>数字输入</span></h1>
+  <p>数字输入：真实 input 承载输入，加减按钮与键盘共用同一套步进逻辑，支持最小/最大值与小数精度。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">键盘 + 按钮共用步进</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="numberinput"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">numberinput.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiNumberInput } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Quantity() {
+<span class="ln">5</span>    const [count, setCount] = useState(1);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiNumberInput
+<span class="ln">9</span>            ariaLabel="购买数量"
+<span class="ln">10</span>            min={1}
+<span class="ln">11</span>            max={99}
+<span class="ln">12</span>            step={1}
+<span class="ln">13</span>            value={count}
+<span class="ln">14</span>            onChange={next =&gt; setCount(next)}
+<span class="ln">15</span>        /&gt;
+<span class="ln">16</span>    );
+<span class="ln">17</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">value</td><td class="type">number</td><td class="req">—</td><td>受控值；清空时为 undefined。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: number | undefined) =&gt; void</td><td class="req">—</td><td>输入、按钮、键盘调整后触发。</td></tr>
+<tr><td class="name">min</td><td class="type">number</td><td class="req">—</td><td>最小值，超出会被夹紧。</td></tr>
+<tr><td class="name">max</td><td class="type">number</td><td class="req">—</td><td>最大值。</td></tr>
+<tr><td class="name">step</td><td class="type">number</td><td class="req">1</td><td>步进值。</td></tr>
+<tr><td class="name">precision</td><td class="type">number</td><td class="req">-1</td><td>小数位数，-1 表示不处理。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用输入与按钮。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-number class="ui-number" role="group" aria-label="数量" data-value="3"&gt;
+<span class="ln">2</span>  &lt;ui-number-input class="ui-number-input"&gt;
+<span class="ln">3</span>    &lt;input type="text" inputmode="decimal" role="spinbutton"
+<span class="ln">4</span>      aria-valuemin="0" aria-valuemax="10" aria-valuenow="3"
+<span class="ln">5</span>      aria-label="数量" value="3"&gt;
+<span class="ln">6</span>  &lt;/ui-number-input&gt;
+<span class="ln">7</span>  &lt;ui-number-stepper class="ui-number-stepper"&gt;
+<span class="ln">8</span>    &lt;ui-number-button class="ui-number-button up" role="button"
+<span class="ln">9</span>      aria-label="增加" tabindex="0" data-direction="up"&gt;&lt;/ui-number-button&gt;
+<span class="ln">10</span>    &lt;ui-number-button class="ui-number-button down" role="button"
+<span class="ln">11</span>      aria-label="减少" tabindex="0" data-direction="down"&gt;&lt;/ui-number-button&gt;
+<span class="ln">12</span>  &lt;/ui-number-stepper&gt;
+<span class="ln">13</span>&lt;/ui-number&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">numberinput.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-number { display: inline-flex; align-items: stretch; } .ui-number-input { display: block; }
+<span class="ln">2</span>.ui-number-input input {
+<span class="ln">3</span>  width: 110px; height: 40px; padding: 0 12px; text-align: center;
+<span class="ln">4</span>  border: 1px solid @LINE; border-radius: 10px 0 0 10px;
+<span class="ln">5</span>  background: @CARD; font: inherit; outline: none;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-number-stepper { display: flex; flex-direction: column; }
+<span class="ln">8</span>.ui-number-button {
+<span class="ln">9</span>  width: 34px; flex: 1; border: 1px solid @LINE;
+<span class="ln">10</span>  border-left: 0; background: @SUB; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1;
+<span class="ln">11</span>}
+<span class="ln">12</span>.ui-number-button.up { border-radius: 0 10px 0 0; }
+<span class="ln">13</span>.ui-number-button.down { border-radius: 0 0 10px 0; border-top: 0; }
+<span class="ln">14</span>.ui-number-button.up::before { content: "⌃"; }
+<span class="ln">15</span>.ui-number-button.down::before { content: "⌄"; }
+<span class="ln">16</span>.ui-number-input input:focus { border-color: @A; box-shadow: 0 0 0 3px @AS; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>中间输入态</h4><p>输入过程中允许「-」「.」这类半成品，只有在按步进或失焦时才做取整与夹紧；不做长按连发。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>精度</h4><p><code>precision</code> 在提交时四舍五入到指定位数；传 <code>-1</code> 表示完全保留用户输入的数值。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>空值</h4><p>清空输入框会回传 <code>undefined</code>（Vue 侧为 <code>undefined</code>），而不是 0，便于区分「没填」和「填了 0」。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>上下限</h4><p>按步进与键盘操作会被夹到 <code>[min, max]</code>；手动输入超界时先保留原文以便继续编辑，失焦时夹紧。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>input 是 <code>role="spinbutton"</code>，带 <code>aria-valuemin</code> / <code>aria-valuemax</code> / <code>aria-valuenow</code>；<kbd>↑</kbd><kbd>↓</kbd> 步进（按住 <kbd>Shift</kbd> 十倍）、<kbd>PageUp</kbd><kbd>PageDown</kbd> 十倍；加减按钮是 <code>role="button"</code> 并带 <code>aria-label</code>，<kbd>Space</kbd> / <kbd>Enter</kbd> 可触发。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>按钮图标需要可见图形。组件里的 <code>ui-number-button</code> 是空标签，请在你的 CSS 里用 <code>::before</code> 画符号，同时保留 <code>aria-label</code> 供读屏。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="otp.html"><span class="dir">← 上一篇</span><span class="name">Otp 验证码</span></a>
+  <a class="next" href="taginput.html"><span class="dir">下一篇 →</span><span class="name">TagInput 标签输入</span></a>
+</div>
