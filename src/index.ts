@@ -7,10 +7,12 @@ import UiPopup from "./Popup";
 import UiInput from "./Input";
 import UiSelect from "./Select";
 import UiMultiSelect from "./MultiSelect";
+import UiCombobox from "./Combobox";
+import UiSlider from "./Slider";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
     UiSwitch, UiPopup, UiInput, UiSelect,
-    UiMultiSelect
+    UiMultiSelect, UiCombobox, UiSlider
 };

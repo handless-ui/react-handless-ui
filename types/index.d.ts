@@ -7,6 +7,8 @@ import type { PopupProps } from './Popup';
 import type { InputProps } from './Input';
 import type { SelectProps } from './Select';
 import type { MultiSelectProps } from './MultiSelect';
+import type { ComboboxProps } from './Combobox';
+import type { SliderProps } from './Slider';
 
 export const UiSwitch: React.FC<SwitchProps>;
 export const UiRadio: React.FC<RadioProps>;
@@ -17,6 +19,8 @@ export const UiPopup: React.FC<PopupProps>;
 export const UiInput: React.FC<InputProps>;
 export const UiSelect: React.FC<SelectProps>;
 export const UiMultiSelect: React.FC<MultiSelectProps>;
+export const UiCombobox: React.FC<ComboboxProps>;
+export const UiSlider: React.FC<SliderProps>;
 
 export type { SwitchProps } from './Switch';
 export type { RadioProps, RadioGroupProps } from './Radio';
@@ -25,6 +29,8 @@ export type { PopupProps } from './Popup';
 export type { InputProps } from './Input';
 export type { SelectProps, SelectOption } from './Select';
 export type { MultiSelectProps, MultiSelectOption } from './MultiSelect';
+export type { ComboboxProps, ComboboxOption } from './Combobox';
+export type { SliderProps, SliderValue } from './Slider';
 
 // 脚本标签 / UMD 全局：window.ReactHandlessUI
 

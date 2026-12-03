@@ -1,0 +1,127 @@
+<!--meta {"title": "Slider 滑块 · react-handless-ui 文档", "desc": "Slider 滑块：单值或范围值，Pointer Events 统一鼠标与触摸，交互数据以 CSS 变量暴露，样式完全由你画。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Slider 滑块</span></div>
+<div class="doc-head">
+  <span class="idx">09 / SLIDER</span>
+  <h1>Slider<span>滑块</span></h1>
+  <p>滑块：单值或范围值，Pointer Events 统一鼠标与触摸，交互数据以 CSS 变量暴露，样式完全由你画。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">PC + 移动端 Pointer</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="slider"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">slider.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiSlider } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function PriceRange() {
+<span class="ln">5</span>    const [range, setRange] = useState([20, 60]);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiSlider
+<span class="ln">9</span>            ariaLabel="价格区间"
+<span class="ln">10</span>            min={0}
+<span class="ln">11</span>            max={100}
+<span class="ln">12</span>            step={5}
+<span class="ln">13</span>            value={range}
+<span class="ln">14</span>            onChange={next =&gt; setRange(next)}
+<span class="ln">15</span>        /&gt;
+<span class="ln">16</span>    );
+<span class="ln">17</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">value</td><td class="type">number | [number, number]</td><td class="req">—</td><td>受控值；传数组即为范围模式。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: SliderValue) =&gt; void</td><td class="req">—</td><td>拖动或键盘调整后触发。</td></tr>
+<tr><td class="name">min</td><td class="type">number</td><td class="req">0</td><td>最小值。</td></tr>
+<tr><td class="name">max</td><td class="type">number</td><td class="req">100</td><td>最大值。</td></tr>
+<tr><td class="name">step</td><td class="type">number</td><td class="req">1</td><td>步进值。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用后不响应指针与键盘，thumb 移出 Tab 序列。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称；范围模式下会派生出「起始值 / 结束值」。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-slider class="ui-slider range" role="group"
+<span class="ln">2</span>  aria-label="价格" data-shape="range" data-values="20,60"
+<span class="ln">3</span>  style="--ui-slider-from:20%;--ui-slider-to:60%"&gt;
+<span class="ln">4</span>  &lt;ui-slider-track class="ui-slider-track"&gt;&lt;/ui-slider-track&gt;
+<span class="ln">5</span>  &lt;ui-slider-thumb class="ui-slider-thumb" role="slider" tabindex="0"
+<span class="ln">6</span>    data-index="0" aria-label="价格 起始值" aria-valuemin="0"
+<span class="ln">7</span>    aria-valuemax="60" aria-valuenow="20" aria-valuetext="20"&gt;&lt;/ui-slider-thumb&gt;
+<span class="ln">8</span>  &lt;ui-slider-thumb class="ui-slider-thumb" role="slider" tabindex="0"
+<span class="ln">9</span>    data-index="1" aria-label="价格 结束值" aria-valuemin="20"
+<span class="ln">10</span>    aria-valuemax="100" aria-valuenow="60" aria-valuetext="60"&gt;&lt;/ui-slider-thumb&gt;
+<span class="ln">11</span>&lt;/ui-slider&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">slider.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-slider { display: block; position: relative; height: 32px; margin: 0 10px; }
+<span class="ln">2</span>.ui-slider-track {
+<span class="ln">3</span>  position: absolute; left: 0; right: 0; top: 50%; height: 4px;
+<span class="ln">4</span>  margin-top: -2px; border-radius: 999px; background: @LINE;
+<span class="ln">5</span>}
+<span class="ln">6</span>/* 选中区间：用组件给出的两个百分比变量 */
+<span class="ln">7</span>.ui-slider-track::after {
+<span class="ln">8</span>  content: ""; position: absolute; top: 0; bottom: 0;
+<span class="ln">9</span>  left: var(--ui-slider-from); right: calc(100% - var(--ui-slider-to));
+<span class="ln">10</span>  border-radius: 999px; background: @A;
+<span class="ln">11</span>}
+<span class="ln">12</span>.ui-slider-thumb {
+<span class="ln">13</span>  position: absolute; top: 50%; width: 18px; height: 18px;
+<span class="ln">14</span>  margin: -9px 0 0 -9px; border-radius: 50%; background: @CARD;
+<span class="ln">15</span>  border: 2px solid @A; left: var(--ui-slider-from); cursor: grab;
+<span class="ln">16</span>}
+<span class="ln">17</span>.ui-slider-thumb[data-index="1"] { left: var(--ui-slider-to); }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>CSS 变量是定位数据</h4><p><code>--ui-slider-from</code> / <code>--ui-slider-to</code> 是百分比定位值，不是主题变量。范围内第一个 thumb 用 from、第二个用 to；单值两个变量相同。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>范围不交叉</h4><p>拖动或用键盘调整时，起始值不会越过结束值，结束值也不会越过起始值；两个 thumb 的 <code>aria-valuemin</code> / <code>aria-valuemax</code> 会互相约束。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>移动端</h4><p>统一使用 Pointer Events：触摸、鼠标、触控笔走同一条路径，并在根元素上 <code>setPointerCapture</code>，手指滑出组件也不会丢事件。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>步进取整</h4><p>位置换算后按 <code>step</code> 取整，再夹到 <code>[min, max]</code>。想要小数步进直接传 <code>step={0.1}</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不画轨道</h4><p>组件只输出 track 与 thumb 两个标签，没有任何默认视觉，不写 CSS 时完全看不见。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>每个 thumb 是 <code>role="slider"</code>，带 <code>aria-valuemin</code> / <code>aria-valuemax</code> / <code>aria-valuenow</code> / <code>aria-valuetext</code> 与 <code>tabindex</code>；<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 步进、<kbd>PageUp</kbd><kbd>PageDown</kbd> 十倍步进、<kbd>Home</kbd><kbd>End</kbd> 到两端。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>数值含义。除了 <code>ariaLabel</code>，建议用业务文案说明单位（如「价格区间（元）」），范围模式已自动把两个 thumb 区分为起始值 / 结束值。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="combobox.html"><span class="dir">← 上一篇</span><span class="name">Combobox 可输入下拉</span></a>
+  <a class="next" href="otp.html"><span class="dir">下一篇 →</span><span class="name">Otp 验证码</span></a>
+</div>

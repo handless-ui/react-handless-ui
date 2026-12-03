@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>React HandlessUI | 滑块</title>
+    <script src="./index.tsx" type="module"></script>
+    <style>
+        html,body{margin:0}
+body{padding:28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#303133;background:#fff}
+h3{margin:0 0 16px;font-size:15px;font-weight:600}
+p{font-size:13px;color:#606266;margin:12px 0 0}
+button{padding:8px 14px;border:1px solid #dcdfe6;background:#fff;border-radius:8px;cursor:pointer;font-size:13px;margin-right:8px}
+button:hover{border-color:#1677ff;color:#1677ff}
+ui-accordion,ui-accordion-item,ui-accordion-panel,ui-tabs,ui-tabs-panel,ui-tree,ui-tree-item,ui-tree-group,ui-collapsible,ui-collapsible-content,ui-dialog-content,ui-drawer-content,ui-popover-content,ui-dropdown-menu-content,ui-context-menu-content,ui-cascader-content,ui-tree-select-content,ui-tree-select-group{display:block}
+ui-select-trigger,ui-multi-select-trigger{display:block;box-sizing:border-box;width:100%}
+ui-accordion-trigger{display:block;box-sizing:border-box}
+ui-tree-label,ui-tree-select-label{font-size:13px}
+        .ui-slider{position:relative;display:block;width:280px;height:28px}
+.ui-slider-track{position:absolute;top:12px;left:0;right:0;height:4px;border-radius:2px;background:#e4e7ed}
+.ui-slider-track::after{content:"";position:absolute;top:0;bottom:0;left:var(--ui-slider-from);right:calc(100% - var(--ui-slider-to));border-radius:2px;background:#1677ff}.ui-slider.single .ui-slider-track::after{left:0;right:calc(100% - var(--ui-slider-to))}
+.ui-slider-thumb{position:absolute;top:6px;left:var(--ui-slider-from);width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid #1677ff;box-sizing:border-box;cursor:grab;outline:0}
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+</html>
