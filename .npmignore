@@ -3,7 +3,11 @@
 .project
 node_modules
 package-lock.json
-test
+tests
 vite.config.ts
 index.html
 docs
+exaples
+vitest.config.ts
+tsconfig.json
+env.d.ts

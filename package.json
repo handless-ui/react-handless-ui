@@ -1,6 +1,6 @@
 {
   "name": "react-handless-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "一个基于 React，面向开发者开发的无头组件库",
   "typings": "./types/index.d.ts",
   "main": "./dist/react-handless-ui.umd.cjs",
