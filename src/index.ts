@@ -11,11 +11,13 @@ import UiCombobox from "./Combobox";
 import UiSlider from "./Slider";
 import UiOtp from "./Otp";
 import UiNumberInput from "./NumberInput";
+import UiTagInput from "./TagInput";
+import UiRating from "./Rating";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
     UiSwitch, UiPopup, UiInput, UiSelect,
     UiMultiSelect, UiCombobox, UiSlider, UiOtp,
-    UiNumberInput
+    UiNumberInput, UiTagInput, UiRating
 };

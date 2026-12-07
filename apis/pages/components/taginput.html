@@ -1,0 +1,121 @@
+<!--meta {"title": "TagInput 标签输入 · react-handless-ui 文档", "desc": "TagInput 标签输入：回车或逗号成词，默认去重并可限制数量，粘贴多值会自动拆开。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>TagInput 标签输入</span></div>
+<div class="doc-head">
+  <span class="idx">12 / TAGINPUT</span>
+  <h1>TagInput<span>标签输入</span></h1>
+  <p>标签输入：回车或逗号成词，默认去重并可限制数量，粘贴多值会自动拆开。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">回车 / 逗号成词</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="taginput"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">taginput.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiTagInput } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function KeywordInput() {
+<span class="ln">5</span>    const [tags, setTags] = useState(["react"]);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiTagInput
+<span class="ln">9</span>            ariaLabel="关键词"
+<span class="ln">10</span>            max={6}
+<span class="ln">11</span>            value={tags}
+<span class="ln">12</span>            onChange={next =&gt; setTags(next)}
+<span class="ln">13</span>        /&gt;
+<span class="ln">14</span>    );
+<span class="ln">15</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">value</td><td class="type">string[]</td><td class="req">[]</td><td>已添加的标签。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: string[]) =&gt; void</td><td class="req">—</td><td>增删标签后触发，回传新数组。</td></tr>
+<tr><td class="name">max</td><td class="type">number</td><td class="req">Infinity</td><td>最多允许的标签数。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用输入与删除。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">'输入后回车添加'</td><td>输入框占位文案。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-tag-input class="ui-tag-input" role="group" aria-label="标签" data-count="2"&gt;
+<span class="ln">2</span>  &lt;ui-tag class="ui-tag" data-index="0" data-value="react"&gt;
+<span class="ln">3</span>    &lt;ui-tag-text class="ui-tag-text"&gt;react&lt;/ui-tag-text&gt;
+<span class="ln">4</span>    &lt;ui-tag-remove class="ui-tag-remove" role="button" tabindex="0"
+<span class="ln">5</span>      aria-label="删除标签 react"&gt;×&lt;/ui-tag-remove&gt;
+<span class="ln">6</span>  &lt;/ui-tag&gt;
+<span class="ln">7</span>  &lt;ui-tag-input-field class="ui-tag-input-field"&gt;
+<span class="ln">8</span>    &lt;input type="text" aria-label="添加标签"&gt;
+<span class="ln">9</span>  &lt;/ui-tag-input-field&gt;
+<span class="ln">10</span>&lt;/ui-tag-input&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">taginput.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-tag-input {
+<span class="ln">2</span>  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+<span class="ln">3</span>  min-height: 40px; padding: 6px 8px; border: 1px solid @LINE;
+<span class="ln">4</span>  border-radius: 10px; background: @CARD; cursor: text;
+<span class="ln">5</span>}
+<span class="ln">6</span>.ui-tag-input:focus-within { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">7</span>.ui-tag {
+<span class="ln">8</span>  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+<span class="ln">9</span>  border-radius: 999px; background: @AS; color: @A; font-size: 13px;
+<span class="ln">10</span>}
+<span class="ln">11</span>.ui-tag-remove { cursor: pointer; opacity: .6; }
+<span class="ln">12</span>.ui-tag-input-field input {
+<span class="ln">13</span>  border: 0; outline: none; background: transparent; font: inherit; min-width: 80px;
+<span class="ln">14</span>  height: 26px;
+<span class="ln">15</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>成词规则</h4><p><kbd>Enter</kbd> 与中英文逗号都会成词，成词后输入框自动清空；空输入时按 <kbd>Backspace</kbd> 会删掉最后一个标签。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>去重</h4><p>重复标签会被忽略，组件不会因为输入相同内容而触发 onChange。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>数量上限</h4><p><code>max</code> 达到后输入框自动 <code>disabled</code>，根元素追加 <code>full</code> class，方便你给提示。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>粘贴</h4><p>粘贴串里含逗号时会整串拆分后一次性加入，不会逐字输入造成中间态。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>样式提示</h4><p>外层是 flex-wrap 容器，标签和输入框排在一起；输入框需要 <code>flex: 1</code> 才能占满剩余宽度。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>根元素 <code>role="group"</code>；每个删除按钮是 <code>role="button"</code> 且可 <kbd>Space</kbd> / <kbd>Enter</kbd> 触发，<code>aria-label</code> 带上了标签名（「删除标签 react」）。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>数量上限提示。达到上限后输入框被禁用但读屏不会自动播报原因，建议在旁边放一条提示并关联 <code>aria-describedby</code>。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="numberinput.html"><span class="dir">← 上一篇</span><span class="name">NumberInput 数字输入</span></a>
+  <a class="next" href="rating.html"><span class="dir">下一篇 →</span><span class="name">Rating 评分</span></a>
+</div>
