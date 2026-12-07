@@ -11,3 +11,31 @@ v0.2.0:
       - 新增功能
         1、弹出层 Popup
         2、输入框 Input
+v0.3.0:
+    date:2026-12-07
+    changes:
+      - 优化改造
+        1、修正并完善 TypeScript 类型定义（Check 类型、入口导出与 Props 声明）
+        2、无障碍支持：Switch、Radio、Check 内置 role / aria-* / 键盘操作
+          a）Switch：role="switch"、aria-checked，Space / Enter 切换，可 Tab 聚焦
+          b）RadioGroup / Radio：role="radiogroup" / role="radio"，方向键在组内移动并选中，Home / End 跳首尾，roving tabindex
+          c）CheckGroup / Check：role="group" / role="checkbox"，Space / Enter 切换
+          d）Input：透传 id、name、placeholder、disabled、readOnly、aria-label、aria-describedby、aria-invalid
+        3、新增 disabled 支持：组件级与组级禁用，输出 disabled class 与 aria-disabled
+        4、修复多选组就地修改父级 value 数组的问题，onChange 改为回传新数组
+        5、单选 / 多选子项改为由 Group 状态推导，不再在渲染期注册回调，避免卸载后残留
+        6、Context 补充真实类型定义，去掉 any
+        7、新增 typecheck 脚本，src 与 types 一并校验
+        8、新增内部底座（src/_shared，不对外导出）：Portal、useFloating、useRovingFocus、useDismissable、useFocusScope、useLockScroll、usePresence
+        9、新增单元测试（vitest + jsdom）：15 个组件共 40 个用例，覆盖渲染契约、状态 class、ARIA、键盘操作与回调，npm test 一键执行
+      - 新增功能（表单控件）
+        1、下拉选择 Select（options 数组驱动，不对外导出子组件）
+        2、下拉多选 MultiSelect（选中不关闭面板，回传新数组）
+        3、可输入下拉 Combobox（真实 input 承载过滤，空结果角色为 status）
+        4、滑块 Slider（单值 / 范围值，Pointer Events 同时覆盖鼠标与触摸）
+        5、验证码 Otp（N 个真实 input，自动跳格、退格回退、整段粘贴）
+        6、数字输入 NumberInput（真实 input + 加减按钮 + 键盘步进）
+        7、标签输入 TagInput（回车 / 逗号成词，去重与数量上限）
+        8、评分 Rating（整星 / 半星，指针换算与键盘调整）
+        9、文件上传队列 FileUpload（点选与拖拽入队，只管队列不发请求）
+        10、提及输入 Mention（触发符 + 候选面板，回车 / Tab 插入）

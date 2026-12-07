@@ -48,13 +48,7 @@ import UiRadio from "react-handless-ui/src/Radio";
 </script>
 ```
 
-下面是具体的组件清单：
-
-- [单选 RadioGroup、Radio](./docs/Radio.md)
-- [多选 CheckGroup、Check](./docs/Check.md)
-- [开关 Switch](./docs/Switch.md)
-- [弹出层 Popup](./docs/Popup.md)
-- [输入框 Input](./docs/Input.md)
+具体查看文档： https://handless-ui.github.io/react-handless-ui
 
 ## 版权
 
