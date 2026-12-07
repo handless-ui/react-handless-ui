@@ -1,0 +1,132 @@
+<!--meta {"title": "Mention 提及输入 · react-handless-ui 文档", "desc": "Mention 提及输入：文本框里输入触发符（默认 @）弹出候选，回车或 Tab 把名字插入光标处，适合评论、协作备注。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Mention 提及输入</span></div>
+<div class="doc-head">
+  <span class="idx">15 / MENTION</span>
+  <h1>Mention<span>提及输入</span></h1>
+  <p>提及输入：文本框里输入触发符（默认 @）弹出候选，回车或 Tab 把名字插入光标处，适合评论、协作备注。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">触发符 · 候选面板</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="mention"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">mention.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiMention } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const members = [
+<span class="ln">5</span>    { value: "nj", label: "南京团队" },
+<span class="ln">6</span>    { value: "sh", label: "上海团队" }
+<span class="ln">7</span>];
+<span class="ln">8</span>
+<span class="ln">9</span>function Note() {
+<span class="ln">10</span>    const [text, setText] = useState("");
+<span class="ln">11</span>
+<span class="ln">12</span>    return (
+<span class="ln">13</span>        &lt;UiMention
+<span class="ln">14</span>            ariaLabel="备注"
+<span class="ln">15</span>            options={members}
+<span class="ln">16</span>            value={text}
+<span class="ln">17</span>            onChange={next =&gt; setText(next)}
+<span class="ln">18</span>        /&gt;
+<span class="ln">19</span>    );
+<span class="ln">20</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>文本内容。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: string) =&gt; void</td><td class="req">—</td><td>每次文本变化都会触发。</td></tr>
+<tr><td class="name">options</td><td class="type">MentionOption[]</td><td class="req">[]</td><td>候选列表，按 label / value 过滤。</td></tr>
+<tr><td class="name">trigger</td><td class="type">string</td><td class="req">'@'</td><td>触发符。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">—</td><td>占位文案。</td></tr>
+<tr><td class="name">rows</td><td class="type">number</td><td class="req">3</td><td>文本域行数。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用输入。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-mention class="ui-mention open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-mention-input class="ui-mention-input"&gt;
+<span class="ln">3</span>    &lt;textarea class="ui-mention-textarea" rows="3" role="combobox"
+<span class="ln">4</span>      aria-autocomplete="list" aria-expanded="true"
+<span class="ln">5</span>      aria-controls="mention-list" aria-activedescendant="mention-0"
+<span class="ln">6</span>      aria-label="内容"&gt;请 @南&lt;/textarea&gt;
+<span class="ln">7</span>  &lt;/ui-mention-input&gt;
+<span class="ln">8</span>  &lt;ui-mention-content class="ui-mention-content" id="mention-list"
+<span class="ln">9</span>    role="listbox" style="position: fixed; ..."&gt;
+<span class="ln">10</span>    &lt;ui-mention-item id="mention-0" class="ui-mention-item active"
+<span class="ln">11</span>      role="option" aria-selected="true" data-value="nj"&gt;南京&lt;/ui-mention-item&gt;
+<span class="ln">12</span>  &lt;/ui-mention-content&gt;
+<span class="ln">13</span>&lt;/ui-mention&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">mention.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-mention { position: relative; }
+<span class="ln">2</span>.ui-mention-textarea {
+<span class="ln">3</span>  width: 100%; padding: 10px 12px; border: 1px solid @LINE;
+<span class="ln">4</span>  border-radius: 10px; background: @CARD; font: inherit; resize: vertical;
+<span class="ln">5</span>  outline: none;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-mention.open .ui-mention-textarea {
+<span class="ln">8</span>  border-color: @A; box-shadow: 0 0 0 3px @AS;
+<span class="ln">9</span>}
+<span class="ln">10</span>.ui-mention-content {
+<span class="ln">11</span>  min-width: 180px; padding: 6px; border: 1px solid @LINE;
+<span class="ln">12</span>  border-radius: 10px; background: @CARD;
+<span class="ln">13</span>  box-shadow: 0 12px 28px rgba(15,17,21,.14); max-height: 220px; overflow: auto;
+<span class="ln">14</span>}
+<span class="ln">15</span>.ui-mention-item { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+<span class="ln">16</span>.ui-mention-item.active { background: @AS; color: @A; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>定位是简化版</h4><p>候选面板锚定在文本域左侧下方，不跟随光标所在行。输入框较长或光标换行后，面板位置会显得偏，作为已知取舍。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>触发上下文</h4><p>触发符前面必须是开头或空白（含括号、逗号），因此 <code>a@b.com</code> 这种邮箱不会被当成提及；触发符后面出现空白即关闭面板。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>插入行为</h4><p>选中后把「触发符 + 名字 + 空格」写回文本，并把光标移到插入内容之后；<kbd>Enter</kbd> 与 <kbd>Tab</kbd> 都会插入，<kbd>Esc</kbd> 只关闭面板。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>过滤</h4><p>只对 label / value 做包含匹配；需要拼音、分词或远程搜索，请在传入前自己算好 options。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>受控</h4><p>每次文本变化都会回传完整字符串，组件不维护内部文本，直接接 state / ref 即可。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>文本域是 <code>role="combobox"</code> + <code>aria-autocomplete="list"</code>，<code>aria-expanded</code> / <code>aria-controls</code> / <code>aria-activedescendant</code> 跟随候选；<kbd>↑</kbd><kbd>↓</kbd> 移动高亮，候选是 <code>role="option"</code> + <code>aria-selected</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>候选来源说明。若候选来自远端或需要额外条件，请用 <code>aria-describedby</code> 说明；面板是简化定位，读屏用户依赖 activedescendant 而非视觉位置。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="fileupload.html"><span class="dir">← 上一篇</span><span class="name">FileUpload 文件上传</span></a>
+  <a class="next" href="dialog.html"><span class="dir">下一篇 →</span><span class="name">Dialog 对话框</span></a>
+</div>

@@ -13,6 +13,8 @@ import type { OtpProps } from './Otp';
 import type { NumberInputProps } from './NumberInput';
 import type { TagInputProps } from './TagInput';
 import type { RatingProps } from './Rating';
+import type { FileUploadProps } from './FileUpload';
+import type { MentionProps } from './Mention';
 
 export const UiSwitch: React.FC<SwitchProps>;
 export const UiRadio: React.FC<RadioProps>;
@@ -29,6 +31,8 @@ export const UiOtp: React.FC<OtpProps>;
 export const UiNumberInput: React.FC<NumberInputProps>;
 export const UiTagInput: React.FC<TagInputProps>;
 export const UiRating: React.FC<RatingProps>;
+export const UiFileUpload: React.FC<FileUploadProps>;
+export const UiMention: React.FC<MentionProps>;
 
 export type { SwitchProps } from './Switch';
 export type { RadioProps, RadioGroupProps } from './Radio';
@@ -43,6 +47,8 @@ export type { OtpProps } from './Otp';
 export type { NumberInputProps } from './NumberInput';
 export type { TagInputProps } from './TagInput';
 export type { RatingProps } from './Rating';
+export type { FileUploadProps, UploadFileItem } from './FileUpload';
+export type { MentionProps, MentionOption } from './Mention';
 
 // 脚本标签 / UMD 全局：window.ReactHandlessUI
 

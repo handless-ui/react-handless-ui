@@ -1,0 +1,139 @@
+<!--meta {"title": "FileUpload 文件上传 · react-handless-ui 文档", "desc": "FileUpload 文件上传：点选与拖拽入队，体积与数量可限制；只维护队列和事件，不发请求。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>FileUpload 文件上传</span></div>
+<div class="doc-head">
+  <span class="idx">14 / FILEUPLOAD</span>
+  <h1>FileUpload<span>文件上传</span></h1>
+  <p>文件上传队列：点选与拖拽入队，体积与数量可限制；只维护队列和事件，不发请求。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">只管队列 · 不发送请求</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="fileupload"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">fileupload.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiFileUpload } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Attachments() {
+<span class="ln">5</span>    const [files, setFiles] = useState([]);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiFileUpload
+<span class="ln">9</span>            ariaLabel="附件"
+<span class="ln">10</span>            multiple
+<span class="ln">11</span>            maxCount={3}
+<span class="ln">12</span>            maxSize={5 * 1024 * 1024}
+<span class="ln">13</span>            value={files}
+<span class="ln">14</span>            onChange={next =&gt; setFiles(next)}
+<span class="ln">15</span>            onReject={(file, reason) =&gt; console.warn(file.name, reason)}
+<span class="ln">16</span>        /&gt;
+<span class="ln">17</span>    );
+<span class="ln">18</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">value</td><td class="type">UploadFileItem[]</td><td class="req">[]</td><td>文件队列，每项含 id / name / size / type / file。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(files: UploadFileItem[]) =&gt; void</td><td class="req">—</td><td>入队或移除后触发，回传新数组。</td></tr>
+<tr><td class="name">accept</td><td class="type">string</td><td class="req">—</td><td>与原生 input 的 accept 一致。</td></tr>
+<tr><td class="name">multiple</td><td class="type">boolean</td><td class="req">false</td><td>是否允许多选。</td></tr>
+<tr><td class="name">maxSize</td><td class="type">number</td><td class="req">—</td><td>单文件体积上限（字节）。</td></tr>
+<tr><td class="name">maxCount</td><td class="type">number</td><td class="req">Infinity</td><td>队列数量上限。</td></tr>
+<tr><td class="name">onReject</td><td class="type">(file: File, reason: string) =&gt; void</td><td class="req">—</td><td>被拒绝的文件（超体积 / 超数量）。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用点选与拖拽。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">'文件上传'</td><td>无障碍名称。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>自定义触发器文案。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-file-upload class="ui-file-upload idle" role="group" aria-label="附件"
+<span class="ln">2</span>  data-state="idle" data-count="1"&gt;
+<span class="ln">3</span>  &lt;ui-file-trigger class="ui-file-trigger" role="button" tabindex="0"&gt;
+<span class="ln">4</span>    &lt;ui-file-input class="ui-file-input"&gt;
+<span class="ln">5</span>      &lt;input type="file" tabindex="-1" aria-hidden="true"&gt;
+<span class="ln">6</span>    &lt;/ui-file-input&gt;
+<span class="ln">7</span>    &lt;ui-file-trigger-text class="ui-file-trigger-text"&gt;
+<span class="ln">8</span>      点击选择文件，或把文件拖到这里
+<span class="ln">9</span>    &lt;/ui-file-trigger-text&gt;
+<span class="ln">10</span>  &lt;/ui-file-trigger&gt;
+<span class="ln">11</span>  &lt;ui-file-list class="ui-file-list" role="list"&gt;
+<span class="ln">12</span>    &lt;ui-file-item class="ui-file-item" role="listitem" data-name="a.png"&gt;
+<span class="ln">13</span>      &lt;ui-file-name class="ui-file-name"&gt;a.png&lt;/ui-file-name&gt;
+<span class="ln">14</span>      &lt;ui-file-size class="ui-file-size"&gt;2.0 KB&lt;/ui-file-size&gt;
+<span class="ln">15</span>      &lt;ui-file-remove class="ui-file-remove" role="button"
+<span class="ln">16</span>        aria-label="移除 a.png"&gt;×&lt;/ui-file-remove&gt;
+<span class="ln">17</span>    &lt;/ui-file-item&gt;
+<span class="ln">18</span>  &lt;/ui-file-list&gt;
+<span class="ln">19</span>&lt;/ui-file-upload&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">fileupload.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-file-upload { display: grid; gap: 10px; }
+<span class="ln">2</span>.ui-file-trigger {
+<span class="ln">3</span>  display: grid; place-items: center; gap: 6px; padding: 22px;
+<span class="ln">4</span>  border: 1px dashed @LINE2; border-radius: 12px; background: @SUB;
+<span class="ln">5</span>  color: @INK2; cursor: pointer; transition: border-color .2s, background .2s;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-file-trigger.dragging, .ui-file-upload.dragging .ui-file-trigger {
+<span class="ln">8</span>  border-color: @A; background: @AS; color: @A;
+<span class="ln">9</span>}
+<span class="ln">10</span>.ui-file-input input { display: none; }
+<span class="ln">11</span>.ui-file-item {
+<span class="ln">12</span>  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+<span class="ln">13</span>  border: 1px solid @LINE; border-radius: 10px; background: @CARD;
+<span class="ln">14</span>}
+<span class="ln">15</span>.ui-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+<span class="ln">16</span>.ui-file-size { color: @INK3; font-size: 12px; }
+<span class="ln">17</span>.ui-file-remove { cursor: pointer; color: @INK3; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不发请求</h4><p>组件只负责选择、校验体积与数量、维护队列。真正的上传（FormData、分片、进度）由你在 onChange 之后自己做。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>input 需要隐藏</h4><p>原生 input 放在触发器内部但不可见，示例用 <code>display:none</code>；用 <code>label</code> 包裹或 overlay 方案也可以，只要保证点击触发器能打开文件选择框。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>拖拽计数</h4><p>拖动进出子元素会成对触发 dragenter / dragleave，组件内部用计数器抵消，<code>dragging</code> 不会闪。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>体积单位</h4><p><code>maxSize</code> 是字节数，1MB 传 <code>1048576</code>；列表里的体积文案由组件格式化成 B / KB / MB。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>整批替换</h4><p>点击继续选择时是追加而不是替换，要清空请自己把 value 置空数组。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器是 <code>role="button"</code> 且 <kbd>Space</kbd> / <kbd>Enter</kbd> 可打开文件选择框；原生 <code>input type="file"</code> 仍保留 file 语义（通过 <code>aria-hidden</code> 与 <code>tabindex="-1"</code> 避免重复聚焦）；列表是 <code>role="list"</code>，每项 <code>role="listitem"</code>，移除按钮带文件名。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>上传进度与校验结果。组件不渲染进度与错误，请自行加 <code>role="status"</code> 的提示，或把失败文件通过 <code>onReject</code> 展示出来。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="rating.html"><span class="dir">← 上一篇</span><span class="name">Rating 评分</span></a>
+  <a class="next" href="mention.html"><span class="dir">下一篇 →</span><span class="name">Mention 提及输入</span></a>
+</div>

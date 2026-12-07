@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mention 提及输入 · react-handless-ui 文档</title>
+<meta name="description" content="Mention 提及输入：文本框里输入触发符（默认 @）弹出候选，回车或 Tab 把名字插入光标处，适合评论、协作备注。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=bdb58d5e">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.2.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+    <a href="../guide/changelog.html" class="">更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+  <div class="side-group">
+    <h5>表单控件</h5>
+    <a href="../components/select.html" class="">Select 下拉选择 <span class="v">06</span></a>
+    <a href="../components/multiselect.html" class="">MultiSelect 下拉多选 <span class="v">07</span></a>
+    <a href="../components/combobox.html" class="">Combobox 可输入下拉 <span class="v">08</span></a>
+    <a href="../components/slider.html" class="">Slider 滑块 <span class="v">09</span></a>
+    <a href="../components/otp.html" class="">Otp 验证码 <span class="v">10</span></a>
+    <a href="../components/numberinput.html" class="">NumberInput 数字输入 <span class="v">11</span></a>
+    <a href="../components/taginput.html" class="">TagInput 标签输入 <span class="v">12</span></a>
+    <a href="../components/rating.html" class="">Rating 评分 <span class="v">13</span></a>
+    <a href="../components/fileupload.html" class="">FileUpload 文件上传 <span class="v">14</span></a>
+    <a href="../components/mention.html" class="active">Mention 提及输入 <span class="v">15</span></a>
+  </div>
+        <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Mention 提及输入</span></div>
+<div class="doc-head">
+  <span class="idx">15 / MENTION</span>
+  <h1>Mention<span>提及输入</span></h1>
+  <p>提及输入：文本框里输入触发符（默认 @）弹出候选，回车或 Tab 把名字插入光标处，适合评论、协作备注。</p>
+  <div class="tags"><span class="tag cat">表单控件</span><span class="tag accent">v0.3.0</span><span class="tag ">触发符 · 候选面板</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="mention"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>先安装并引入组件，再按受控的方式把状态接到你的组件里。下面是当前预览对应的完整代码。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">mention.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiMention } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const members = [
+<span class="ln">5</span>    { value: "nj", label: "南京团队" },
+<span class="ln">6</span>    { value: "sh", label: "上海团队" }
+<span class="ln">7</span>];
+<span class="ln">8</span>
+<span class="ln">9</span>function Note() {
+<span class="ln">10</span>    const [text, setText] = useState("");
+<span class="ln">11</span>
+<span class="ln">12</span>    return (
+<span class="ln">13</span>        &lt;UiMention
+<span class="ln">14</span>            ariaLabel="备注"
+<span class="ln">15</span>            options={members}
+<span class="ln">16</span>            value={text}
+<span class="ln">17</span>            onChange={next =&gt; setText(next)}
+<span class="ln">18</span>        /&gt;
+<span class="ln">19</span>    );
+<span class="ln">20</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>文本内容。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: string) =&gt; void</td><td class="req">—</td><td>每次文本变化都会触发。</td></tr>
+<tr><td class="name">options</td><td class="type">MentionOption[]</td><td class="req">[]</td><td>候选列表，按 label / value 过滤。</td></tr>
+<tr><td class="name">trigger</td><td class="type">string</td><td class="req">'@'</td><td>触发符。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">—</td><td>占位文案。</td></tr>
+<tr><td class="name">rows</td><td class="type">number</td><td class="req">3</td><td>文本域行数。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用输入。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件不包裹额外的 div，直接输出自定义标签、状态 class 与无障碍属性。你写的选择器面对的就是这层结构。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-mention class="ui-mention open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-mention-input class="ui-mention-input"&gt;
+<span class="ln">3</span>    &lt;textarea class="ui-mention-textarea" rows="3" role="combobox"
+<span class="ln">4</span>      aria-autocomplete="list" aria-expanded="true"
+<span class="ln">5</span>      aria-controls="mention-list" aria-activedescendant="mention-0"
+<span class="ln">6</span>      aria-label="内容"&gt;请 @南&lt;/textarea&gt;
+<span class="ln">7</span>  &lt;/ui-mention-input&gt;
+<span class="ln">8</span>  &lt;ui-mention-content class="ui-mention-content" id="mention-list"
+<span class="ln">9</span>    role="listbox" style="position: fixed; ..."&gt;
+<span class="ln">10</span>    &lt;ui-mention-item id="mention-0" class="ui-mention-item active"
+<span class="ln">11</span>      role="option" aria-selected="true" data-value="nj"&gt;南京&lt;/ui-mention-item&gt;
+<span class="ln">12</span>  &lt;/ui-mention-content&gt;
+<span class="ln">13</span>&lt;/ui-mention&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">mention.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-mention { position: relative; }
+<span class="ln">2</span>.ui-mention-textarea {
+<span class="ln">3</span>  width: 100%; padding: 10px 12px; border: 1px solid @LINE;
+<span class="ln">4</span>  border-radius: 10px; background: @CARD; font: inherit; resize: vertical;
+<span class="ln">5</span>  outline: none;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-mention.open .ui-mention-textarea {
+<span class="ln">8</span>  border-color: @A; box-shadow: 0 0 0 3px @AS;
+<span class="ln">9</span>}
+<span class="ln">10</span>.ui-mention-content {
+<span class="ln">11</span>  min-width: 180px; padding: 6px; border: 1px solid @LINE;
+<span class="ln">12</span>  border-radius: 10px; background: @CARD;
+<span class="ln">13</span>  box-shadow: 0 12px 28px rgba(15,17,21,.14); max-height: 220px; overflow: auto;
+<span class="ln">14</span>}
+<span class="ln">15</span>.ui-mention-item { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+<span class="ln">16</span>.ui-mention-item.active { background: @AS; color: @A; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>定位是简化版</h4><p>候选面板锚定在文本域左侧下方，不跟随光标所在行。输入框较长或光标换行后，面板位置会显得偏，作为已知取舍。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>触发上下文</h4><p>触发符前面必须是开头或空白（含括号、逗号），因此 <code>a@b.com</code> 这种邮箱不会被当成提及；触发符后面出现空白即关闭面板。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>插入行为</h4><p>选中后把「触发符 + 名字 + 空格」写回文本，并把光标移到插入内容之后；<kbd>Enter</kbd> 与 <kbd>Tab</kbd> 都会插入，<kbd>Esc</kbd> 只关闭面板。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>过滤</h4><p>只对 label / value 做包含匹配；需要拼音、分词或远程搜索，请在传入前自己算好 options。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>受控</h4><p>每次文本变化都会回传完整字符串，组件不维护内部文本，直接接 state / ref 即可。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>文本域是 <code>role="combobox"</code> + <code>aria-autocomplete="list"</code>，<code>aria-expanded</code> / <code>aria-controls</code> / <code>aria-activedescendant</code> 跟随候选；<kbd>↑</kbd><kbd>↓</kbd> 移动高亮，候选是 <code>role="option"</code> + <code>aria-selected</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>候选来源说明。若候选来自远端或需要额外条件，请用 <code>aria-describedby</code> 说明；面板是简化定位，读屏用户依赖 activedescendant 而非视觉位置。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="fileupload.html"><span class="dir">← 上一篇</span><span class="name">FileUpload 文件上传</span></a>
+  <a class="next" href="dialog.html"><span class="dir">下一篇 →</span><span class="name">Dialog 对话框</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.2.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=bdb58d5e"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>
