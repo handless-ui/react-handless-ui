@@ -36,6 +36,7 @@ export const UiFileUpload: React.FC<FileUploadProps>;
 export const UiMention: React.FC<MentionProps>;
 export const UiDialog: React.FC<DialogProps>;
 export const UiAlertDialog: React.FC<AlertDialogProps>;
+export const UiDrawer: React.FC<DrawerProps>;
 
 export type { SwitchProps } from './Switch';
 export type { RadioProps, RadioGroupProps } from './Radio';
