@@ -16,6 +16,7 @@ import UiRating from "./Rating";
 import UiFileUpload from "./FileUpload";
 import UiMention from "./Mention";
 import UiDialog from "./Dialog";
+import UiAlertDialog from "./Dialog/alertdialog";
 
 // 导出单独组件
 export {
@@ -23,5 +24,5 @@ export {
     UiSwitch, UiPopup, UiInput, UiSelect,
     UiMultiSelect, UiCombobox, UiSlider, UiOtp,
     UiNumberInput, UiTagInput, UiRating, UiFileUpload,
-    UiMention, UiDialog
+    UiMention, UiDialog, UiAlertDialog
 };
