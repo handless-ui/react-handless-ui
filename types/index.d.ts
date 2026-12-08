@@ -16,6 +16,7 @@ import type { RatingProps } from './Rating';
 import type { FileUploadProps } from './FileUpload';
 import type { MentionProps } from './Mention';
 import type { DialogProps, AlertDialogProps, DrawerProps } from './Dialog';
+import type { PopoverProps } from './Popover';
 
 export const UiSwitch: React.FC<SwitchProps>;
 export const UiRadio: React.FC<RadioProps>;
@@ -37,6 +38,7 @@ export const UiMention: React.FC<MentionProps>;
 export const UiDialog: React.FC<DialogProps>;
 export const UiAlertDialog: React.FC<AlertDialogProps>;
 export const UiDrawer: React.FC<DrawerProps>;
+export const UiPopover: React.FC<PopoverProps>;
 
 export type { SwitchProps } from './Switch';
 export type { RadioProps, RadioGroupProps } from './Radio';
@@ -54,6 +56,7 @@ export type { RatingProps } from './Rating';
 export type { FileUploadProps, UploadFileItem } from './FileUpload';
 export type { MentionProps, MentionOption } from './Mention';
 export type { DialogProps, AlertDialogProps, DrawerProps, DialogPlacement } from './Dialog';
+export type { PopoverProps } from './Popover';
 
 // 脚本标签 / UMD 全局：window.ReactHandlessUI
 

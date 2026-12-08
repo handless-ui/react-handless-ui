@@ -18,6 +18,7 @@ import UiMention from "./Mention";
 import UiDialog from "./Dialog";
 import UiAlertDialog from "./Dialog/alertdialog";
 import UiDrawer from "./Dialog/drawer";
+import UiPopover from "./Popover";
 
 // 导出单独组件
 export {
@@ -25,5 +26,6 @@ export {
     UiSwitch, UiPopup, UiInput, UiSelect,
     UiMultiSelect, UiCombobox, UiSlider, UiOtp,
     UiNumberInput, UiTagInput, UiRating, UiFileUpload,
-    UiMention, UiDialog, UiAlertDialog, UiDrawer
+    UiMention, UiDialog, UiAlertDialog, UiDrawer,
+    UiPopover
 };

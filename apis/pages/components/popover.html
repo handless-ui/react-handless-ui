@@ -1,0 +1,121 @@
+<!--meta {"title": "Popover 气泡浮层 · react-handless-ui 文档", "desc": "气泡浮层：点触发器弹出的小面板，自动躲开视口边缘，点外部或 Esc 关闭，适合说明、筛选、轻量操作。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Popover 气泡浮层</span></div>
+<div class="doc-head">
+  <span class="idx">19 / POPOVER</span>
+  <h1>Popover<span>气泡浮层</span></h1>
+  <p>气泡浮层：点触发器弹出的小面板，自动躲开视口边缘，点外部或 Esc 关闭，适合说明、筛选、轻量操作。</p>
+  <div class="tags"><span class="tag cat">浮层</span><span class="tag accent">v0.3.0</span><span class="tag ">自动定位</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="popover"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>点触发器打开；<code>trigger</code> 与面板正文分别是两个 prop（触发器内容 + children）。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">popover.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiPopover } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Help() {
+<span class="ln">5</span>    const [open, setOpen] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiPopover
+<span class="ln">9</span>            open={open}
+<span class="ln">10</span>            onOpenChange={setOpen}
+<span class="ln">11</span>            ariaLabel="快捷键说明"
+<span class="ln">12</span>            trigger={&lt;span&gt;快捷键&lt;/span&gt;}
+<span class="ln">13</span>        &gt;
+<span class="ln">14</span>            &lt;p&gt;⌘ + K 打开命令面板，⌘ + S 保存。&lt;/p&gt;
+<span class="ln">15</span>        &lt;/UiPopover&gt;
+<span class="ln">16</span>    );
+<span class="ln">17</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>是否打开。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>点触发器、点外部、Esc 都会走这里。</td></tr>
+<tr><td class="name">trigger</td><td class="type">ReactNode</td><td class="req">—</td><td>触发器内容，被渲染成 <code>ui-popover-trigger</code>。</td></tr>
+<tr><td class="name">placement</td><td class="type">FloatingPlacement</td><td class="req">'bottom-start'</td><td>期望方向，空间不足时自动翻转。</td></tr>
+<tr><td class="name">offset</td><td class="type">number</td><td class="req">6</td><td>面板与触发器的间距（px）。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>面板的无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>触发器与面板都带稳定的类名；面板走 Portal 并用 fixed 定位，位置由内部 <code>useFloating</code> 计算，最终方向写在 <code>data-placement</code>。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-popover class="ui-popover open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-popover-trigger class="ui-popover-trigger" role="button" tabindex="0"
+<span class="ln">3</span>    aria-haspopup="dialog" aria-expanded="true" aria-controls="…-popover"&gt;快捷键&lt;/ui-popover-trigger&gt;
+<span class="ln">4</span>  &lt;!-- Portal 到 body --&gt;
+<span class="ln">5</span>  &lt;ui-popover-content class="ui-popover-content" id="…-popover" role="dialog"
+<span class="ln">6</span>    aria-label="快捷键说明" data-placement="bottom-start"
+<span class="ln">7</span>    style="position: fixed; left: …; top: …;"&gt;…&lt;/ui-popover-content&gt;
+<span class="ln">8</span>&lt;/ui-popover&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">popover.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-popover { position: relative; display: inline-block; }
+<span class="ln">2</span>.ui-popover-trigger {
+<span class="ln">3</span>  display: inline-flex; align-items: center; gap: 6px;
+<span class="ln">4</span>  padding: 8px 12px; border: 1px solid @LINE; border-radius: 10px;
+<span class="ln">5</span>  background: @CARD; color: @INK; cursor: pointer; font: inherit;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-popover-trigger:hover { border-color: @LINE2; }
+<span class="ln">8</span>.ui-popover-trigger[aria-expanded="true"] {
+<span class="ln">9</span>  border-color: @A; box-shadow: 0 0 0 3px @AS;
+<span class="ln">10</span>}
+<span class="ln">11</span>.ui-popover-content {
+<span class="ln">12</span>  z-index: 70; min-width: 200px; max-width: min(360px, calc(100vw - 24px));
+<span class="ln">13</span>  padding: 14px; border: 1px solid @LINE; border-radius: 12px;
+<span class="ln">14</span>  background: @CARD; box-shadow: 0 16px 40px rgba(15,17,21,.16);
+<span class="ln">15</span>  font-size: 13px; color: @INK2;
+<span class="ln">16</span>}
+<span class="ln">17</span>.ui-popover-content:focus-visible { outline: 2px solid @A; outline-offset: 2px; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不要塞太多东西</h4><p>Popover 是轻量浮层，读屏不会把它当成模态；长表单、复杂配置请用 Dialog / Drawer。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>自动翻转</h4><p>首选方向放不下时会翻到对面，仍放不下就沿主轴向内推，不会溢出视口；滚动、缩放时会重算。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>外部点击判定</h4><p>面板在 Portal 里，组件自己在 document 的 <code>pointerdown</code> 捕获阶段判断「触发器与面板之外」，所以点其他弹层也会关掉它。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器 <code>role="button"</code> + <code>tabindex="0"</code>，<code>aria-haspopup="dialog"</code>、<code>aria-expanded</code>、<code>aria-controls</code> 跟随开合；面板 <code>role="dialog"</code> 并接受 <code>ariaLabel</code>；Esc 关闭。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>面板里的可聚焦元素顺序应与视觉一致；如果第一下焦点应该落在某个输入框，请在打开后自己 <code>focus()</code>，组件不会抢焦点。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="drawer.html"><span class="dir">← 上一篇</span><span class="name">Drawer 抽屉</span></a>
+  <a class="next" href="dropdownmenu.html"><span class="dir">下一篇 →</span><span class="name">DropdownMenu 下拉菜单</span></a>
+</div>
