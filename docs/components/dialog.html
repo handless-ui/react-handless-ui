@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog 对话框 · react-handless-ui 文档</title>
+<meta name="description" content="对话框：遮罩 + 居中面板，打开时锁住页面滚动、焦点被困在面板内，Esc 与点击遮罩都能关闭。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=bdb58d5e">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.3.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+    <a href="../guide/changelog.html" class="">更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+  <div class="side-group">
+    <h5>表单控件</h5>
+    <a href="../components/select.html" class="">Select 下拉选择 <span class="v">06</span></a>
+    <a href="../components/multiselect.html" class="">MultiSelect 下拉多选 <span class="v">07</span></a>
+    <a href="../components/combobox.html" class="">Combobox 可输入下拉 <span class="v">08</span></a>
+    <a href="../components/slider.html" class="">Slider 滑块 <span class="v">09</span></a>
+    <a href="../components/otp.html" class="">Otp 验证码 <span class="v">10</span></a>
+    <a href="../components/numberinput.html" class="">NumberInput 数字输入 <span class="v">11</span></a>
+    <a href="../components/taginput.html" class="">TagInput 标签输入 <span class="v">12</span></a>
+    <a href="../components/rating.html" class="">Rating 评分 <span class="v">13</span></a>
+    <a href="../components/fileupload.html" class="">FileUpload 文件上传 <span class="v">14</span></a>
+    <a href="../components/mention.html" class="">Mention 提及输入 <span class="v">15</span></a>
+  </div>
+  <div class="side-group">
+    <h5>浮层</h5>
+    <a href="../components/dialog.html" class="active">Dialog 对话框 <span class="v">16</span></a>
+  </div>
+      <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Dialog 对话框</span></div>
+<div class="doc-head">
+  <span class="idx">16 / DIALOG</span>
+  <h1>Dialog<span>对话框</span></h1>
+  <p>对话框：遮罩 + 居中面板，打开时锁住页面滚动、焦点被困在面板内，Esc 与点击遮罩都能关闭。</p>
+  <div class="tags"><span class="tag cat">浮层</span><span class="tag accent">v0.3.0</span><span class="tag ">模态 · 焦点陷阱</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="dialog"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>受控打开：把 <code>open</code> 接到 state，关闭请求通过 <code>onOpenChange(false)</code> 回来。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dialog.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiDialog } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Confirm() {
+<span class="ln">5</span>    const [open, setOpen] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;&gt;
+<span class="ln">9</span>            &lt;button onClick={() =&gt; setOpen(true)}&gt;打开对话框&lt;/button&gt;
+<span class="ln">10</span>            &lt;UiDialog
+<span class="ln">11</span>                open={open}
+<span class="ln">12</span>                onOpenChange={setOpen}
+<span class="ln">13</span>                title="发布方案"
+<span class="ln">14</span>                description="发布后所有协作者都会收到通知。"
+<span class="ln">15</span>            &gt;
+<span class="ln">16</span>                &lt;p&gt;确定要现在发布吗？&lt;/p&gt;
+<span class="ln">17</span>            &lt;/UiDialog&gt;
+<span class="ln">18</span>        &lt;/&gt;
+<span class="ln">19</span>    );
+<span class="ln">20</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>是否打开。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>请求打开 / 关闭时触发，Esc、遮罩、关闭按钮都会走这里。</td></tr>
+<tr><td class="name">placement</td><td class="type">'center' | 'top' | 'bottom' | 'left' | 'right'</td><td class="req">'center'</td><td>面板出现位置，输出到 <code>data-placement</code>。</td></tr>
+<tr><td class="name">title</td><td class="type">ReactNode</td><td class="req">—</td><td>标题，渲染为 <code>.ui-dialog-title</code>，并作为 <code>aria-labelledby</code>。</td></tr>
+<tr><td class="name">description</td><td class="type">ReactNode</td><td class="req">—</td><td>描述，渲染为 <code>.ui-dialog-description</code>，并作为 <code>aria-describedby</code>。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>没有 title / description 时的无障碍名称。</td></tr>
+<tr><td class="name">closeOnEsc</td><td class="type">boolean</td><td class="req">true</td><td>Esc 是否关闭。</td></tr>
+<tr><td class="name">closeOnOverlay</td><td class="type">boolean</td><td class="req">true</td><td>点击遮罩是否关闭。</td></tr>
+<tr><td class="name">lockScroll</td><td class="type">boolean</td><td class="req">true</td><td>打开时是否锁住 body 滚动（同页多个弹窗按计数叠加）。</td></tr>
+<tr><td class="name">showClose</td><td class="type">boolean</td><td class="req">true</td><td>是否输出右上角关闭按钮。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>组件通过 Portal 挂到 body 下，根节点是真实 <code>&lt;div&gt;</code>（承载 <code>role="dialog"</code> 与 <code>aria-modal</code>），面板内部再是 <code>ui-dialog-*</code> 系列类名。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;div class="ui-dialog open" data-placement="center" data-state="open"
+<span class="ln">2</span>  role="dialog" aria-modal="true" aria-labelledby="…-title" aria-describedby="…-desc"&gt;
+<span class="ln">3</span>  &lt;div class="ui-dialog-overlay" aria-hidden="true"&gt;&lt;/div&gt;
+<span class="ln">4</span>  &lt;div class="ui-dialog-content" tabindex="-1"&gt;
+<span class="ln">5</span>    &lt;div id="…-title" class="ui-dialog-title"&gt;发布方案&lt;/div&gt;
+<span class="ln">6</span>    &lt;div id="…-desc" class="ui-dialog-description"&gt;发布后所有人都会收到通知。&lt;/div&gt;
+<span class="ln">7</span>    &lt;div class="ui-dialog-body"&gt;…&lt;/div&gt;
+<span class="ln">8</span>    &lt;div class="ui-dialog-close" role="button" tabindex="0" aria-label="关闭"&gt;×&lt;/div&gt;
+<span class="ln">9</span>  &lt;/div&gt;
+<span class="ln">10</span>&lt;/div&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dialog.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-dialog,
+<span class="ln">2</span>.ui-alertdialog,
+<span class="ln">3</span>.ui-drawer { position: fixed; inset: 0; z-index: 60; }
+<span class="ln">4</span>.ui-dialog-overlay,
+<span class="ln">5</span>.ui-alertdialog-overlay,
+<span class="ln">6</span>.ui-drawer-overlay {
+<span class="ln">7</span>  position: absolute; inset: 0; background: rgba(15,17,21,.42);
+<span class="ln">8</span>}
+<span class="ln">9</span>.ui-dialog-content {
+<span class="ln">10</span>  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+<span class="ln">11</span>  width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+<span class="ln">12</span>  overflow: auto; padding: 22px; border-radius: 14px;
+<span class="ln">13</span>  background: @CARD; box-shadow: 0 24px 60px rgba(15,17,21,.24);
+<span class="ln">14</span>}
+<span class="ln">15</span>.ui-dialog[data-placement="top"] .ui-dialog-content { top: 12%; transform: translate(-50%, 0); }
+<span class="ln">16</span>.ui-dialog[data-placement="bottom"] .ui-dialog-content { top: auto; bottom: 12%; transform: translate(-50%, 0); }
+<span class="ln">17</span>.ui-dialog-title { font-weight: 600; font-size: 16px; color: @INK; }
+<span class="ln">18</span>.ui-dialog-description { margin-top: 6px; font-size: 13px; color: @INK2; }
+<span class="ln">19</span>.ui-dialog-body { margin-top: 14px; font-size: 13px; color: @INK2; }
+<span class="ln">20</span>.ui-dialog-close {
+<span class="ln">21</span>  position: absolute; right: 14px; top: 12px; width: 28px; height: 28px;
+<span class="ln">22</span>  display: grid; place-items: center; border-radius: 8px; cursor: pointer; color: @INK3;
+<span class="ln">23</span>}
+<span class="ln">24</span>.ui-dialog-close:hover { background: @SUB; color: @INK; }
+<span class="ln">25</span>.ui-dialog-content:focus { outline: none; }
+<span class="ln">26</span>.ui-dialog-content:focus-visible { outline: 2px solid @A; outline-offset: 3px; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>根节点是真实 div</h4><p>弹窗需要标准 HTML 容器承载 <code>role</code> 与 <code>aria-modal</code>，所以这一层不是 <code>ui-*</code> 自定义标签；选择器请写 <code>.ui-dialog</code>。AlertDialog / Drawer 同理。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>内容走 Portal</h4><p>面板被传送 body 下，不受祖先 <code>overflow</code>、<code>transform</code> 影响；需要挂到指定容器请改内部 Portal 的 target。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>焦点</h4><p>打开时记录当前焦点、把焦点送进面板并在面板内循环 Tab；关闭后归还到原来那个元素。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不做的部分</h4><p>没有入场动画。需要淡入请自己给 <code>.ui-dialog-content</code> 写 animation，或配合内部 <code>usePresence</code> 的思路在业务层实现。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>根节点 <code>role="dialog"</code> / <code>aria-modal="true"</code>，<code>aria-labelledby</code> 指向标题、<code>aria-describedby</code> 指向描述；打开后焦点移入面板，Tab 在面板内首尾循环，Esc 关闭，关闭按钮是 <code>role="button"</code> 且响应 Enter / Space。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>请尽量提供 <code>title</code> 或 <code>ariaLabel</code>，否则读屏只能念出「对话框」。业务上的「危险操作」应在正文里写清后果，而不是只靠颜色。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="mention.html"><span class="dir">← 上一篇</span><span class="name">Mention 提及输入</span></a>
+  <a class="next" href="alertdialog.html"><span class="dir">下一篇 →</span><span class="name">AlertDialog 确认弹窗</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.3.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=bdb58d5e"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

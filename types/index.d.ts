@@ -15,6 +15,7 @@ import type { TagInputProps } from './TagInput';
 import type { RatingProps } from './Rating';
 import type { FileUploadProps } from './FileUpload';
 import type { MentionProps } from './Mention';
+import type { DialogProps, AlertDialogProps, DrawerProps } from './Dialog';
 
 export const UiSwitch: React.FC<SwitchProps>;
 export const UiRadio: React.FC<RadioProps>;
@@ -33,6 +34,7 @@ export const UiTagInput: React.FC<TagInputProps>;
 export const UiRating: React.FC<RatingProps>;
 export const UiFileUpload: React.FC<FileUploadProps>;
 export const UiMention: React.FC<MentionProps>;
+export const UiDialog: React.FC<DialogProps>;
 
 export type { SwitchProps } from './Switch';
 export type { RadioProps, RadioGroupProps } from './Radio';
@@ -49,6 +51,7 @@ export type { TagInputProps } from './TagInput';
 export type { RatingProps } from './Rating';
 export type { FileUploadProps, UploadFileItem } from './FileUpload';
 export type { MentionProps, MentionOption } from './Mention';
+export type { DialogProps, AlertDialogProps, DrawerProps, DialogPlacement } from './Dialog';
 
 // 脚本标签 / UMD 全局：window.ReactHandlessUI
 
