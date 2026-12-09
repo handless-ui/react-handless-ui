@@ -39,3 +39,19 @@ v0.3.0:
         8、评分 Rating（整星 / 半星，指针换算与键盘调整）
         9、文件上传队列 FileUpload（点选与拖拽入队，只管队列不发请求）
         10、提及输入 Mention（触发符 + 候选面板，回车 / Tab 插入）
+v0.4.0:
+    date:2026-12-09
+    changes:
+      - 优化改造
+        1、浮层定位底座新增 --ui-anchor-width CSS 变量，下拉 / 菜单面板宽度可跟随触发器
+        2、文档补充 Dialog / AlertDialog / Drawer 根节点 fixed 规则，修复滚动后遮罩与卡片偏移
+        3、examples 补齐选项块级布局与浮层宽度
+        4、新增浮层单元测试（vitest + jsdom）：覆盖遮罩关闭、焦点陷阱与键盘操作
+      - 新增功能（浮层）
+        1、对话框 Dialog（遮罩 + 焦点陷阱，Esc 与遮罩可关）
+        2、确认弹窗 AlertDialog（role="alertdialog"，Esc 与遮罩都不关）
+        3、抽屉 Drawer（right / left / bottom / top 四个方向滑出）
+        4、气泡浮层 Popover（useFloating 自动翻转，点外部 / Esc 关闭）
+        5、下拉菜单 DropdownMenu（items 数组驱动，roving tabindex，选中回焦触发器）
+        6、右键菜单 ContextMenu（右键 / Shift+F10 / 菜单键呼出，fixed 贴指针）
+        7、轻提示 Toast（声明式 open + duration，region 常驻并 aria-live 播报）

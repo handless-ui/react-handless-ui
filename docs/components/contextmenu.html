@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextMenu 右键菜单 · react-handless-ui 文档</title>
+<meta name="description" content="右键菜单：在区域内右键（或按 Shift+F10 / 菜单键）于指针处弹出命令列表，fixed 定位，点外部或 Esc 关闭。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=7679490c">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.4.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+  <div class="side-group">
+    <h5>表单控件</h5>
+    <a href="../components/select.html" class="">Select 下拉选择 <span class="v">06</span></a>
+    <a href="../components/multiselect.html" class="">MultiSelect 下拉多选 <span class="v">07</span></a>
+    <a href="../components/combobox.html" class="">Combobox 可输入下拉 <span class="v">08</span></a>
+    <a href="../components/slider.html" class="">Slider 滑块 <span class="v">09</span></a>
+    <a href="../components/otp.html" class="">Otp 验证码 <span class="v">10</span></a>
+    <a href="../components/numberinput.html" class="">NumberInput 数字输入 <span class="v">11</span></a>
+    <a href="../components/taginput.html" class="">TagInput 标签输入 <span class="v">12</span></a>
+    <a href="../components/rating.html" class="">Rating 评分 <span class="v">13</span></a>
+    <a href="../components/fileupload.html" class="">FileUpload 文件上传 <span class="v">14</span></a>
+    <a href="../components/mention.html" class="">Mention 提及输入 <span class="v">15</span></a>
+  </div>
+  <div class="side-group">
+    <h5>浮层</h5>
+    <a href="../components/dialog.html" class="">Dialog 对话框 <span class="v">16</span></a>
+    <a href="../components/alertdialog.html" class="">AlertDialog 确认弹窗 <span class="v">17</span></a>
+    <a href="../components/drawer.html" class="">Drawer 抽屉 <span class="v">18</span></a>
+    <a href="../components/popover.html" class="">Popover 气泡浮层 <span class="v">19</span></a>
+    <a href="../components/dropdownmenu.html" class="">DropdownMenu 下拉菜单 <span class="v">20</span></a>
+    <a href="../components/contextmenu.html" class="active">ContextMenu 右键菜单 <span class="v">21</span></a>
+    <a href="../components/toast.html" class="">Toast 轻提示 <span class="v">22</span></a>
+  </div>
+      <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>ContextMenu 右键菜单</span></div>
+<div class="doc-head">
+  <span class="idx">21 / CONTEXTMENU</span>
+  <h1>ContextMenu<span>右键菜单</span></h1>
+  <p>右键菜单：在区域内右键（或按 Shift+F10 / 菜单键）于指针处弹出命令列表，fixed 定位，点外部或 Esc 关闭。</p>
+  <div class="tags"><span class="tag cat">浮层</span><span class="tag accent">v0.3.0</span><span class="tag ">指针定位</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="contextmenu"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>把要响应右键的区域内容放进 children，菜单项同样用 <code>items</code> 数组。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">contextmenu.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiContextMenu } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const items = [
+<span class="ln">5</span>    { key: "copy", label: "复制链接" },
+<span class="ln">6</span>    { key: "rename", label: "重命名" },
+<span class="ln">7</span>    { key: "delete", label: "删除", danger: true }
+<span class="ln">8</span>];
+<span class="ln">9</span>
+<span class="ln">10</span>function FileCard() {
+<span class="ln">11</span>    const [open, setOpen] = useState(false);
+<span class="ln">12</span>
+<span class="ln">13</span>    return (
+<span class="ln">14</span>        &lt;UiContextMenu
+<span class="ln">15</span>            open={open}
+<span class="ln">16</span>            onOpenChange={setOpen}
+<span class="ln">17</span>            items={items}
+<span class="ln">18</span>            onSelect={key =&gt; console.log(key)}
+<span class="ln">19</span>            ariaLabel="文件操作"
+<span class="ln">20</span>        &gt;
+<span class="ln">21</span>            &lt;div className="file-card"&gt;季度报告.pdf&lt;/div&gt;
+<span class="ln">22</span>        &lt;/UiContextMenu&gt;
+<span class="ln">23</span>    );
+<span class="ln">24</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>是否打开。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>打开 / 关闭请求。</td></tr>
+<tr><td class="name">items</td><td class="type">MenuItem[]</td><td class="req">[]</td><td>菜单项：<code>key</code> / <code>label</code> / <code>disabled</code> / <code>danger</code>。</td></tr>
+<tr><td class="name">onSelect</td><td class="type">(key: string) =&amp;gt; void</td><td class="req">—</td><td>选中某项后触发，随后收起。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>菜单与区域的无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>区域根节点是 <code>ui-context-menu</code>（带 <code>tabindex="0"</code>，键盘呼出靠它），面板 <code>ui-context-menu-content</code> 在 Portal 里，用 <code>fixed</code> 坐标贴指针。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-context-menu class="ui-context-menu open" data-state="open" tabindex="0" aria-label="文件操作"&gt;
+<span class="ln">2</span>  &lt;div class="file-card"&gt;季度报告.pdf&lt;/div&gt;
+<span class="ln">3</span>  &lt;!-- Portal 到 body，位置就是右键的 clientX / clientY --&gt;
+<span class="ln">4</span>  &lt;ui-context-menu-content class="ui-context-menu-content" id="…-context-menu"
+<span class="ln">5</span>    role="menu" aria-label="文件操作" style="position: fixed; left: 320px; top: 240px;"&gt;
+<span class="ln">6</span>    &lt;ui-context-menu-item class="ui-context-menu-item " role="menuitem" tabindex="-1"
+<span class="ln">7</span>      data-ui-roving="true" data-key="copy"&gt;复制链接&lt;/ui-context-menu-item&gt;
+<span class="ln">8</span>    &lt;ui-context-menu-item class="ui-context-menu-item danger" role="menuitem" tabindex="-1"
+<span class="ln">9</span>      data-ui-roving="true" data-key="delete"&gt;删除&lt;/ui-context-menu-item&gt;
+<span class="ln">10</span>  &lt;/ui-context-menu-content&gt;
+<span class="ln">11</span>&lt;/ui-context-menu&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">contextmenu.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-context-menu { position: relative; outline: none; }
+<span class="ln">2</span>.ui-context-menu:focus-visible { outline: 2px solid @A; outline-offset: 2px; border-radius: 10px; }
+<span class="ln">3</span>.ui-context-menu-content {
+<span class="ln">4</span>  z-index: 70; min-width: 180px; padding: 6px; list-style: none;
+<span class="ln">5</span>  border: 1px solid @LINE; border-radius: 12px; background: @CARD;
+<span class="ln">6</span>  box-shadow: 0 16px 40px rgba(15,17,21,.16);
+<span class="ln">7</span>}
+<span class="ln">8</span>.ui-context-menu-item {
+<span class="ln">9</span>  padding: 8px 10px; border-radius: 8px; font-size: 13px; color: @INK2;
+<span class="ln">10</span>  cursor: pointer; outline: none;
+<span class="ln">11</span>}
+<span class="ln">12</span>.ui-context-menu-item:focus { background: @SUB; color: @INK; }
+<span class="ln">13</span>.ui-context-menu-item.danger { color: #c8372d; }
+<span class="ln">14</span>.ui-context-menu-item.disabled { color: @INK3; cursor: not-allowed; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>移动端没有右键</h4><p>移动端浏览器长按会弹系统菜单，组件不劫持长按；如果要做移动端的「长按操作」，请在业务层监听 <code>pointerdown</code> 计时后自行置 <code>open</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>会吃掉区域内的原生右键</h4><p>区域内的 <code>contextmenu</code> 被 <code>preventDefault</code>，包括输入框里的粘贴菜单；只想让部分子元素响应时，请把范围收窄到那个子元素。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不做边界回推</h4><p>面板按 <code>fixed</code> 精确贴指针，靠近右下角时可能溢出视口，需要的话在你的 CSS 里加 <code>max-width</code> 或用业务逻辑修正坐标（组件未暴露坐标回调）。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>键盘呼出</h4><p><kbd>Shift</kbd>+<kbd>F10</kbd> 或右侧 <kbd>菜单键</kbd> 会在区域中心打开；打开后焦点直接进第一项。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>区域可聚焦（<code>tabindex="0"</code>）并响应 <kbd>Shift+F10</kbd> / <kbd>菜单键</kbd>；面板 <code>role="menu"</code>、项 <code>role="menuitem"</code>，roving tabindex 支持方向键、<kbd>Home</kbd><kbd>End</kbd>，Esc 关闭并回焦区域。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>给区域一个 <code>ariaLabel</code> 或区域自身的可读标题，否则读屏用户不知道这个「可右键区域」是什么；命令请用动词短语。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="dropdownmenu.html"><span class="dir">← 上一篇</span><span class="name">DropdownMenu 下拉菜单</span></a>
+  <a class="next" href="toast.html"><span class="dir">下一篇 →</span><span class="name">Toast 轻提示</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.4.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=7679490c"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

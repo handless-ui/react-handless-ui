@@ -942,51 +942,7 @@ kbd{
     color: var(--ink-2);
 }.step .code{
     margin-top: 14px;
-}/* changelog */
-.release{
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 24px;
-    padding: 24px 0;
-    
-}.release + .release{
-    border-top: 1px solid var(--line);
-}.release .ver{
-    display: block;
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-}.release .date{
-    display: block;
-    margin-top: 4px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink-3);
-}.release ul{
-    margin: 0;
-    padding-left: 18px;
-    font-size: 14px;
-    color: var(--ink-2);
-}.release .badge{
-    display: inline-block;
-    margin-left: 8px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-family: var(--mono);
-    font-size: 10px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    vertical-align: middle;
 }
-.release .rel-status{
-    display: block;
-    margin-top: 4px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 400;
-}
-.release .rel-status.released{ color: #2f9e6e; }
-.release .rel-status.draft{ color: #a9761c; }
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px){.hero-inner{

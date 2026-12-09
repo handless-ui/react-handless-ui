@@ -1,0 +1,140 @@
+<!--meta {"title": "DropdownMenu 下拉菜单 · react-handless-ui 文档", "desc": "下拉菜单：点触发器或按方向键打开的命令列表，纵向移动靠 roving tabindex，选中后回焦触发器，适合「更多操作」这类入口。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>DropdownMenu 下拉菜单</span></div>
+<div class="doc-head">
+  <span class="idx">20 / DROPDOWNMENU</span>
+  <h1>DropdownMenu<span>下拉菜单</span></h1>
+  <p>下拉菜单：点触发器或按方向键打开的命令列表，纵向移动靠 roving tabindex，选中后回焦触发器，适合「更多操作」这类入口。</p>
+  <div class="tags"><span class="tag cat">浮层</span><span class="tag accent">v0.3.0</span><span class="tag ">命令列表</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="dropdownmenu"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>菜单项用 <code>items</code> 数组传入，选中后回调 <code>onSelect(key)</code> 并自动收起。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dropdownmenu.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiDropdownMenu } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const items = [
+<span class="ln">5</span>    { key: "rename", label: "重命名" },
+<span class="ln">6</span>    { key: "duplicate", label: "创建副本" },
+<span class="ln">7</span>    { key: "delete", label: "删除", danger: true }
+<span class="ln">8</span>];
+<span class="ln">9</span>
+<span class="ln">10</span>function More() {
+<span class="ln">11</span>    const [open, setOpen] = useState(false);
+<span class="ln">12</span>    const [last, setLast] = useState("");
+<span class="ln">13</span>
+<span class="ln">14</span>    return (
+<span class="ln">15</span>        &lt;&gt;
+<span class="ln">16</span>            &lt;UiDropdownMenu
+<span class="ln">17</span>                open={open}
+<span class="ln">18</span>                onOpenChange={setOpen}
+<span class="ln">19</span>                items={items}
+<span class="ln">20</span>                onSelect={key =&gt; setLast(key)}
+<span class="ln">21</span>                ariaLabel="更多操作"
+<span class="ln">22</span>                trigger={&lt;span&gt;更多&lt;/span&gt;}
+<span class="ln">23</span>            /&gt;
+<span class="ln">24</span>            &lt;span&gt;上次选择：{last || "—"}&lt;/span&gt;
+<span class="ln">25</span>        &lt;/&gt;
+<span class="ln">26</span>    );
+<span class="ln">27</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>是否打开。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>打开 / 关闭请求。</td></tr>
+<tr><td class="name">trigger</td><td class="type">ReactNode</td><td class="req">—</td><td>触发器内容。</td></tr>
+<tr><td class="name">items</td><td class="type">MenuItem[]</td><td class="req">[]</td><td>菜单项：<code>key</code> / <code>label</code> / <code>disabled</code> / <code>danger</code>。</td></tr>
+<tr><td class="name">onSelect</td><td class="type">(key: string) =&amp;gt; void</td><td class="req">—</td><td>选中某项后触发，随后自动收起并回焦触发器。</td></tr>
+<tr><td class="name">placement</td><td class="type">FloatingPlacement</td><td class="req">'bottom-start'</td><td>期望方向，空间不足自动翻转。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>菜单的无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>触发器 <code>ui-dropdown-trigger</code>，面板 <code>ui-dropdown-content</code>（<code>role="menu"</code>），每项是 <code>ui-dropdown-item</code>（<code>role="menuitem"</code>），危险项多一个 <code>danger</code> class。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-dropdown class="ui-dropdown open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-dropdown-trigger class="ui-dropdown-trigger" role="button" tabindex="0"
+<span class="ln">3</span>    aria-haspopup="menu" aria-expanded="true" aria-controls="…-menu"&gt;更多&lt;/ui-dropdown-trigger&gt;
+<span class="ln">4</span>  &lt;!-- Portal 到 body --&gt;
+<span class="ln">5</span>  &lt;ui-dropdown-content class="ui-dropdown-content" id="…-menu" role="menu"
+<span class="ln">6</span>    aria-label="更多操作" data-placement="bottom-start" style="position: fixed; …"&gt;
+<span class="ln">7</span>    &lt;ui-dropdown-item class="ui-dropdown-item " role="menuitem" tabindex="-1"
+<span class="ln">8</span>      data-ui-roving="true" data-key="rename"&gt;重命名&lt;/ui-dropdown-item&gt;
+<span class="ln">9</span>    &lt;ui-dropdown-item class="ui-dropdown-item danger" role="menuitem" tabindex="-1"
+<span class="ln">10</span>      data-ui-roving="true" data-key="delete"&gt;删除&lt;/ui-dropdown-item&gt;
+<span class="ln">11</span>  &lt;/ui-dropdown-content&gt;
+<span class="ln">12</span>&lt;/ui-dropdown&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dropdownmenu.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-dropdown { position: relative; display: inline-block; }
+<span class="ln">2</span>.ui-dropdown-trigger {
+<span class="ln">3</span>  display: inline-flex; align-items: center; gap: 6px;
+<span class="ln">4</span>  padding: 8px 12px; border: 1px solid @LINE; border-radius: 10px;
+<span class="ln">5</span>  background: @CARD; color: @INK; cursor: pointer; font: inherit;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-dropdown-trigger[aria-expanded="true"] { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">8</span>.ui-dropdown-content {
+<span class="ln">9</span>  z-index: 70; min-width: 180px; padding: 6px; margin: 0; list-style: none;
+<span class="ln">10</span>  border: 1px solid @LINE; border-radius: 12px; background: @CARD;
+<span class="ln">11</span>  box-shadow: 0 16px 40px rgba(15,17,21,.16);
+<span class="ln">12</span>}
+<span class="ln">13</span>.ui-dropdown-item {
+<span class="ln">14</span>  padding: 8px 10px; border-radius: 8px; font-size: 13px; color: @INK2;
+<span class="ln">15</span>  cursor: pointer; outline: none;
+<span class="ln">16</span>}
+<span class="ln">17</span>.ui-dropdown-item:focus, .ui-dropdown-item[data-focus="true"] { background: @SUB; color: @INK; }
+<span class="ln">18</span>.ui-dropdown-item.danger { color: #c8372d; }
+<span class="ln">19</span>.ui-dropdown-item.danger:focus { background: #fdecea; }
+<span class="ln">20</span>.ui-dropdown-item.disabled { color: @INK3; cursor: not-allowed; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不支持子菜单</h4><p>目前只有一层平铺菜单项；需要二级菜单请在业务里再嵌一层 DropdownMenu，并自己处理 <kbd>Esc</kbd> 的逐层关闭。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>trigger 的键盘</h4><p>在触发器上按 <kbd>↓</kbd> / <kbd>↑</kbd> 会直接打开菜单并聚焦第一项，Enter / Space 也能开合。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>焦点回来了</h4><p>选中或 Esc 关闭后焦点回到触发器，这是菜单该有的行为；如果你希望焦点落到别处，请在 <code>onSelect</code> / <code>select</code> 里自己搬。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>Tab 会关掉</h4><p>面板内 Tab 不在 roving 循环里，按下 Tab 视为离开，外部点击监听会收起菜单。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器 <code>aria-haspopup="menu"</code> + <code>aria-expanded</code> + <code>aria-controls</code>；面板 <code>role="menu"</code>，每项 <code>role="menuitem"</code>，<code>aria-disabled</code> 跟随 disabled；roving tabindex 让 <kbd>↑</kbd><kbd>↓</kbd> 移动、<kbd>Home</kbd><kbd>End</kbd> 跳首尾。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>danger 只是颜色，读屏读不出来；危险项请在 label 里带上动词（如「删除项目」），或在前面加个可读的标记。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="popover.html"><span class="dir">← 上一篇</span><span class="name">Popover 气泡浮层</span></a>
+  <a class="next" href="contextmenu.html"><span class="dir">下一篇 →</span><span class="name">ContextMenu 右键菜单</span></a>
+</div>

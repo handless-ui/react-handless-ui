@@ -1,0 +1,135 @@
+<!--meta {"title": "Toast 轻提示 · react-handless-ui 文档", "desc": "轻提示：右下角（可换位置）短暂出现的状态条，aria-live 自动播报，到点自己消失，不打断用户操作。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Toast 轻提示</span></div>
+<div class="doc-head">
+  <span class="idx">22 / TOAST</span>
+  <h1>Toast<span>轻提示</span></h1>
+  <p>轻提示：右下角（可换位置）短暂出现的状态条，aria-live 自动播报，到点自己消失，不打断用户操作。</p>
+  <div class="tags"><span class="tag cat">浮层</span><span class="tag accent">v0.3.0</span><span class="tag ">状态播报</span><span class="tag ">无样式</span><span class="tag ">aria-live</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="toast"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>声明式用法：<code>open</code> 为 true 时显示，<code>duration</code> 到点回调 <code>onClose</code>，你只需把 state 置回 false。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">toast.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiToast } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Save() {
+<span class="ln">5</span>    const [open, setOpen] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;&gt;
+<span class="ln">9</span>            &lt;button onClick={() =&gt; setOpen(true)}&gt;保存&lt;/button&gt;
+<span class="ln">10</span>            &lt;UiToast
+<span class="ln">11</span>                open={open}
+<span class="ln">12</span>                onClose={() =&gt; setOpen(false)}
+<span class="ln">13</span>                tone="success"
+<span class="ln">14</span>                placement="top-right"
+<span class="ln">15</span>                duration={2600}
+<span class="ln">16</span>            &gt;
+<span class="ln">17</span>                已保存到「我的方案」
+<span class="ln">18</span>            &lt;/UiToast&gt;
+<span class="ln">19</span>        &lt;/&gt;
+<span class="ln">20</span>    );
+<span class="ln">21</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>是否显示。</td></tr>
+<tr><td class="name">onClose</td><td class="type">() =&amp;gt; void</td><td class="req">—</td><td>到点自动关闭或点关闭按钮时触发，你需要把 open 置回 false。</td></tr>
+<tr><td class="name">duration</td><td class="type">number</td><td class="req">3000</td><td>自动关闭毫秒数，<code>0</code> 表示一直显示。</td></tr>
+<tr><td class="name">placement</td><td class="type">ToastPlacement</td><td class="req">'top-right'</td><td>六个角落 / 上下居中，输出到 region 的 <code>data-placement</code>。</td></tr>
+<tr><td class="name">tone</td><td class="type">'info' | 'success' | 'error'</td><td class="req">'info'</td><td>语义色，输出到 <code>data-tone</code>；error 会改用 assertive 播报。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>条目的无障碍名称。</td></tr>
+<tr><td class="name">closeLabel</td><td class="type">string</td><td class="req">'关闭提示'</td><td>关闭按钮的可访问名称。</td></tr>
+<tr><td class="name">showClose</td><td class="type">boolean</td><td class="req">true</td><td>是否输出关闭按钮。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>外层 <code>ui-toast-region</code> 常驻（Portal 到 body），里面按需渲染一条 <code>ui-toast</code>；位置写在 region 的 <code>data-placement</code>，语义色写在 <code>data-tone</code>。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;!-- Portal 到 body，region 常驻 --&gt;
+<span class="ln">2</span>&lt;ui-toast-region class="ui-toast-region" data-placement="top-right"
+<span class="ln">3</span>  role="status" aria-live="polite" aria-atomic="true"&gt;
+<span class="ln">4</span>  &lt;ui-toast class="ui-toast open" data-state="open" data-tone="success"&gt;
+<span class="ln">5</span>    &lt;ui-toast-content class="ui-toast-content"&gt;已保存到「我的方案」&lt;/ui-toast-content&gt;
+<span class="ln">6</span>    &lt;ui-toast-close class="ui-toast-close" role="button" tabindex="0" aria-label="关闭提示"&gt;×&lt;/ui-toast-close&gt;
+<span class="ln">7</span>  &lt;/ui-toast&gt;
+<span class="ln">8</span>&lt;/ui-toast-region&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">toast.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-toast-region {
+<span class="ln">2</span>  position: fixed; z-index: 80; display: flex; flex-direction: column;
+<span class="ln">3</span>  gap: 10px; pointer-events: none; padding: 16px;
+<span class="ln">4</span>}
+<span class="ln">5</span>.ui-toast-region[data-placement="top-right"] { top: 0; right: 0; align-items: flex-end; }
+<span class="ln">6</span>.ui-toast-region[data-placement="top"] { top: 0; left: 50%; transform: translateX(-50%); align-items: center; }
+<span class="ln">7</span>.ui-toast-region[data-placement="bottom"] { bottom: 0; left: 50%; transform: translateX(-50%); align-items: center; }
+<span class="ln">8</span>.ui-toast-region[data-placement="bottom-right"] { bottom: 0; right: 0; align-items: flex-end; }
+<span class="ln">9</span>.ui-toast-region[data-placement="bottom-left"] { bottom: 0; left: 0; align-items: flex-start; }
+<span class="ln">10</span>.ui-toast-region[data-placement="top-left"] { top: 0; left: 0; align-items: flex-start; }
+<span class="ln">11</span>.ui-toast {
+<span class="ln">12</span>  pointer-events: auto; display: flex; align-items: center; gap: 12px;
+<span class="ln">13</span>  min-width: 220px; max-width: min(360px, calc(100vw - 32px));
+<span class="ln">14</span>  padding: 12px 14px; border: 1px solid @LINE; border-radius: 12px;
+<span class="ln">15</span>  background: @CARD; box-shadow: 0 16px 40px rgba(15,17,21,.18);
+<span class="ln">16</span>  font-size: 13px; color: @INK;
+<span class="ln">17</span>}
+<span class="ln">18</span>.ui-toast[data-tone="success"] { border-color: #b7e2c6; }
+<span class="ln">19</span>.ui-toast[data-tone="error"] { border-color: #f3c0b9; }
+<span class="ln">20</span>.ui-toast-content { flex: 1; }
+<span class="ln">21</span>.ui-toast-close {
+<span class="ln">22</span>  width: 22px; height: 22px; display: grid; place-items: center;
+<span class="ln">23</span>  border-radius: 6px; color: @INK3; cursor: pointer;
+<span class="ln">24</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>只做声明式</h4><p>按你的要求没有 <code>toast.success()</code> 这类命令式 API。多条提示请自己维护一个数组，渲染多个 UiToast（region 会叠起来）。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>不抢焦点</h4><p>Toast 不锁滚动、不搬焦点，只靠 <code>aria-live</code> 播报；它不该承载需要用户操作的交互。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>duration 到点只是通知</h4><p>组件不会自己改 <code>open</code>。收到 <code>onClose</code> / <code>close</code> 后一定要把状态置回 false，否则提示会一直挂着。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>region 常驻</h4><p>region 在组件挂载时就存在（<code>aria-live</code> 需要先于内容存在才会播报），关闭态下里面没有节点。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>移动端遮 SafeArea</h4><p>底部位置没做 safe-area 处理，需要的话在 <code>.ui-toast-region</code> 上加 <code>padding-bottom: env(safe-area-inset-bottom)</code>。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>region 常驻且 <code>role="status"</code>、<code>aria-live="polite"</code>、<code>aria-atomic="true"</code>；<code>tone="error"</code> 时改为 <code>assertive</code>；关闭按钮 <code>role="button"</code> + <code>aria-label</code> + Enter / Space。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>文案要短且自解释（读屏用户听不到视觉上下文）；错误提示请把「发生了什么 + 怎么办」写全，不要把关键信息只放在颜色或图标里。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="contextmenu.html"><span class="dir">← 上一篇</span><span class="name">ContextMenu 右键菜单</span></a>
+</div>

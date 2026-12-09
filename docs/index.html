@@ -8,7 +8,7 @@
 <meta name="description" content="react-handless-ui：零样式、状态即 class 的 React 无头组件库。三十个组件分为五类：基础控件（Switch、Radio、Check、Input、Popup）、表单控件（Select、MultiSelect、Combobox、Slider、Otp、NumberInput、TagInput、Rating、FileUpload、Mention）、浮层（Dialog、AlertDialog、Drawer、Popover、DropdownMenu、ContextMenu、Toast）、折叠与导航（Collapsible、Accordion、Tabs）、数据展示（Tree、VirtualList、InfiniteScroll、Cascader、TreeSelect）。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./assets/css/docs.css?v=bdb58d5e">
+<link rel="stylesheet" href="./assets/css/docs.css?v=7679490c">
 </head>
 <body class="home">
 <input type="checkbox" id="mnav" class="mnav-cb" hidden>
@@ -25,7 +25,7 @@
       <a href="./components/switch.html" class="">组件</a>
     </nav>
     <div class="topbar-right">
-      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.3.0</a>
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.4.0</a>
       <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -43,7 +43,6 @@
     <a href="./index.html" class="active">概览 <span class="v">↗</span></a>
     <a href="./guide/installation.html" class="">安装与引入</a>
     <a href="./guide/styling.html" class="">自定义样式</a>
-    <a href="./guide/changelog.html" class="">更新日志</a>
   </div>
   <div class="side-group">
     <h5>基础控件</h5>
@@ -72,6 +71,9 @@
     <a href="./components/alertdialog.html" class="">AlertDialog 确认弹窗 <span class="v">17</span></a>
     <a href="./components/drawer.html" class="">Drawer 抽屉 <span class="v">18</span></a>
     <a href="./components/popover.html" class="">Popover 气泡浮层 <span class="v">19</span></a>
+    <a href="./components/dropdownmenu.html" class="">DropdownMenu 下拉菜单 <span class="v">20</span></a>
+    <a href="./components/contextmenu.html" class="">ContextMenu 右键菜单 <span class="v">21</span></a>
+    <a href="./components/toast.html" class="">Toast 轻提示 <span class="v">22</span></a>
   </div>
       <div class="side-note">
     <b>无样式设计</b>
@@ -96,7 +98,7 @@
         <a class="btn" href="./components/switch.html">浏览组件</a>
       </div>
       <div class="hero-meta">
-        <span><i></i>19 个组件</span>
+        <span><i></i>22 个组件</span>
         <span><i></i>0 行默认 CSS</span>
         <span><i></i>TypeScript 类型</span>
         <span><i></i>MIT License</span>
@@ -253,7 +255,7 @@
       </div>
     </div>
     <div class="comp-group">
-      <div class="comp-group-head"><h3>浮层</h3><span class="count">04</span><span class="rule"></span></div>
+      <div class="comp-group-head"><h3>浮层</h3><span class="count">07</span><span class="rule"></span></div>
       <div class="component-grid">
       <a class="comp-card" href="./components/dialog.html">
         <span class="idx">16 / DIALOG</span>
@@ -279,7 +281,27 @@
         <p>自动翻转定位的轻浮层</p>
         <span class="go">查看文档 <span>→</span></span>
       </a>
-      <div class="comp-group"><div class="comp-group">
+      <a class="comp-card" href="./components/dropdownmenu.html">
+        <span class="idx">20 / DROPDOWNMENU</span>
+        <h3>DropdownMenu <span class="zh">下拉菜单</span></h3>
+        <p>roving tabindex 的命令列表</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/contextmenu.html">
+        <span class="idx">21 / CONTEXTMENU</span>
+        <h3>ContextMenu <span class="zh">右键菜单</span></h3>
+        <p>右键 / Shift+F10 呼出</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/toast.html">
+        <span class="idx">22 / TOAST</span>
+        <h3>Toast <span class="zh">轻提示</span></h3>
+        <p>aria-live 播报，到点自动消失</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group"><div class="comp-group">
 </main>
 
 
@@ -294,7 +316,6 @@
       <h6>文档</h6>
       <a href="./guide/installation.html">安装与引入</a>
       <a href="./guide/styling.html">自定义样式</a>
-      <a href="./guide/changelog.html">更新日志</a>
     </div>
     <div class="footer-col">
       <h6>组件</h6>
@@ -313,11 +334,11 @@
   </div>
   <div class="footer-bottom">
     <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
-    <span>v0.3.0 · MIT License</span>
+    <span>v0.4.0 · MIT License</span>
   </div>
 </footer>
 
-<script src="./assets/js/docs.js?v=bdb58d5e"></script>
+<script src="./assets/js/docs.js?v=7679490c"></script>
 <script src="./assets/js/runtime.js" data-base="./" data-demo="assets/js/demos.js"></script>
 
 </body>

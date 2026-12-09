@@ -21,7 +21,6 @@ apis/
     components/popup.html                   → docs/components/popup.html
     components/radio.html                   → docs/components/radio.html
     components/switch.html                  → docs/components/switch.html
-    guide/changelog.html                    → docs/guide/changelog.html
     guide/installation.html                 → docs/guide/installation.html
     guide/styling.html                      → docs/guide/styling.html
     index.html                              → docs/index.html

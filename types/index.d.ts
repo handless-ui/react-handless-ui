@@ -17,6 +17,8 @@ import type { FileUploadProps } from './FileUpload';
 import type { MentionProps } from './Mention';
 import type { DialogProps, AlertDialogProps, DrawerProps } from './Dialog';
 import type { PopoverProps } from './Popover';
+import type { DropdownMenuProps, ContextMenuProps } from './Menu';
+import type { ToastProps } from './Toast';
 
 export const UiSwitch: React.FC<SwitchProps>;
 export const UiRadio: React.FC<RadioProps>;
@@ -39,6 +41,9 @@ export const UiDialog: React.FC<DialogProps>;
 export const UiAlertDialog: React.FC<AlertDialogProps>;
 export const UiDrawer: React.FC<DrawerProps>;
 export const UiPopover: React.FC<PopoverProps>;
+export const UiDropdownMenu: React.FC<DropdownMenuProps>;
+export const UiContextMenu: React.FC<ContextMenuProps>;
+export const UiToast: React.FC<ToastProps>;
 
 export type { SwitchProps } from './Switch';
 export type { RadioProps, RadioGroupProps } from './Radio';
@@ -57,6 +62,8 @@ export type { FileUploadProps, UploadFileItem } from './FileUpload';
 export type { MentionProps, MentionOption } from './Mention';
 export type { DialogProps, AlertDialogProps, DrawerProps, DialogPlacement } from './Dialog';
 export type { PopoverProps } from './Popover';
+export type { DropdownMenuProps, ContextMenuProps, MenuItem } from './Menu';
+export type { ToastProps, ToastPlacement } from './Toast';
 
 // 脚本标签 / UMD 全局：window.ReactHandlessUI
 
