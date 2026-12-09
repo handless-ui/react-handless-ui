@@ -942,8 +942,7 @@ kbd{
     color: var(--ink-2);
 }.step .code{
     margin-top: 14px;
-}
-/* ---------- responsive ---------- */
+}/* ---------- responsive ---------- */
 
 @media (max-width: 1080px){.hero-inner{
         grid-template-columns: 1fr;
@@ -1003,9 +1002,6 @@ kbd{
         margin: 8px 0 0;
     }.preview-body{
         padding: 24px 18px;
-    }.release{
-        grid-template-columns: 1fr;
-        gap: 10px;
     }.pager{
         flex-direction: column;
     }
@@ -2436,7 +2432,7 @@ html[data-theme="light"] .side a.active .v {
 .demo-row .ui-mention, .demo-row .ui-file-upload { width: 320px; max-width: 100%; }
 
 /* ================================================================
-   v0.3.0 浮层组件皮肤（由 apis 生成脚本写入，请勿手改本段）
+   v0.4.0 浮层组件皮肤（由 apis 生成脚本写入，请勿手改本段）
    ================================================================ */
 
 /* ---------- Dialog / AlertDialog / Drawer ---------- */
@@ -2557,7 +2553,7 @@ html[data-theme="light"] .side a.active .v {
 }
 
 /* ================================================================
-   v0.3.0 折叠与数据组件皮肤（由 apis 生成脚本写入，请勿手改本段）
+   v0.5.0 折叠与数据组件皮肤（由 apis 生成脚本写入，请勿手改本段）
    ================================================================ */
 
 /* ---------- Collapsible ---------- */
@@ -2684,7 +2680,7 @@ html[data-theme="light"] .side a.active .v {
 .ui-tree-select-toggle.empty { visibility: hidden; }
 .ui-tree-select-group { padding-left: 16px; }
 
-/* 首页组件墙分类 + 组件页分类标签（v0.3.0 收尾） */
+/* 首页组件墙分类 + 组件页分类标签 */
 .comp-group{ margin-top: 34px; }
 .comp-group:first-of-type{ margin-top: 0; }
 .comp-group-head{ display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }

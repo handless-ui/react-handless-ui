@@ -31,7 +31,7 @@
 <span class="ln">19</span>&lt;ui-check class="ui-check unchecked disabled" aria-disabled="true"&gt;…&lt;/ui-check&gt;</code></pre>
 </div>
   <p style="margin-top:16px">不要给状态 class 写 <code>!important</code>，也不要依赖内部 DOM 顺序——只约定根元素与状态，升级时最安全。</p>
-  <p>v0.3.0 起的三十个组件沿用同一套契约：根元素统一是 <code>ui-组件名</code>，内部结构固定（如 <code>ui-select-trigger</code>、<code>ui-dialog-content</code>、<code>ui-tabs-panel</code>），状态则是独立的状态 class：<code>open</code> / <code>checked</code> / <code>selected</code> / <code>expanded</code> / <code>active</code> / <code>disabled</code>。侧边栏把这三十个组件分成基础控件、表单控件、浮层、折叠与导航、数据展示五类，每个组件页的「结构」一节都列出了完整的元素与状态类，照着写 CSS 即可。</p>
+  <p>三十个组件沿用同一套契约：根元素统一是 <code>ui-组件名</code>，内部结构固定（如 <code>ui-select-trigger</code>、<code>ui-dialog-content</code>、<code>ui-tabs-panel</code>），状态则是独立的状态 class：<code>open</code> / <code>checked</code> / <code>selected</code> / <code>expanded</code> / <code>active</code> / <code>disabled</code>。侧边栏把这三十个组件分成基础控件、表单控件、浮层、折叠与导航、数据展示五类，每个组件页的「结构」一节都列出了完整的元素与状态类，照着写 CSS 即可。</p>
 </section>
 
 <section class="doc-section" id="switch">

@@ -1,0 +1,152 @@
+<!--meta {"title": "Cascader 级联选择 · react-handless-ui 文档", "desc": "级联选择：多列联动的层级选择，选中叶子（或开启 changeOnSelect 后的任意一级）才提交，适合省市区、类目这类数据。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Cascader 级联选择</span></div>
+<div class="doc-head">
+  <span class="idx">29 / CASCADER</span>
+  <h1>Cascader<span>级联选择</span></h1>
+  <p>级联选择：多列联动的层级选择，选中叶子（或开启 changeOnSelect 后的任意一级）才提交，适合省市区、类目这类数据。</p>
+  <div class="tags"><span class="tag cat">数据展示</span><span class="tag accent">v0.5.0</span><span class="tag ">层级路径</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="cascader"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>受控：<code>value</code> 是路径数组（每级一个 value）；面板内点到有子节点的层级只展开下一列，点到叶子才回调 <code>onChange</code>。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">cascader.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiCascader } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const options = [
+<span class="ln">5</span>    { value: "js", label: "江苏", children: [
+<span class="ln">6</span>        { value: "nj", label: "南京" },
+<span class="ln">7</span>        { value: "sz", label: "苏州" }
+<span class="ln">8</span>    ] },
+<span class="ln">9</span>    { value: "zj", label: "浙江", children: [
+<span class="ln">10</span>        { value: "hz", label: "杭州" }
+<span class="ln">11</span>    ] }
+<span class="ln">12</span>];
+<span class="ln">13</span>
+<span class="ln">14</span>function Region() {
+<span class="ln">15</span>    const [path, setPath] = useState([]);
+<span class="ln">16</span>
+<span class="ln">17</span>    return (
+<span class="ln">18</span>        &lt;UiCascader
+<span class="ln">19</span>            options={options}
+<span class="ln">20</span>            value={path}
+<span class="ln">21</span>            onChange={setPath}
+<span class="ln">22</span>            placeholder="选择地区"
+<span class="ln">23</span>            ariaLabel="地区"
+<span class="ln">24</span>        /&gt;
+<span class="ln">25</span>    );
+<span class="ln">26</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">options</td><td class="type">CascaderOption[]</td><td class="req">[]</td><td>层级数据：<code>value</code> / <code>label</code> / <code>children</code> / <code>disabled</code>。</td></tr>
+<tr><td class="name">value</td><td class="type">string[]</td><td class="req">[]</td><td>已提交的路径。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(path: string[]) =&amp;gt; void</td><td class="req">—</td><td>选中叶子时提交完整路径。</td></tr>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>面板展开状态；不传时由组件内部维护，传了即受控。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>展开状态变化。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">'请选择'</td><td>未选时的文案。</td></tr>
+<tr><td class="name">separator</td><td class="type">string</td><td class="req">' / '</td><td>路径展示时的分隔符。</td></tr>
+<tr><td class="name">changeOnSelect</td><td class="type">boolean</td><td class="req">false</td><td>点到有子节点的层级也立刻提交。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>触发器 <code>ui-cascader-trigger</code> 是 <code>role="combobox"</code>；面板在 Portal 里，每级一列 <code>ui-cascader-column</code>，选项 <code>ui-cascader-option</code> 是 <code>role="option"</code>。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-cascader class="ui-cascader open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-cascader-trigger class="ui-cascader-trigger" role="combobox" tabindex="0"
+<span class="ln">3</span>    aria-haspopup="listbox" aria-expanded="true" aria-controls="ui-cascader-xxxx"&gt;
+<span class="ln">4</span>    &lt;span class="ui-cascader-value"&gt;江苏 / 南京&lt;/span&gt;
+<span class="ln">5</span>  &lt;/ui-cascader-trigger&gt;
+<span class="ln">6</span>  &lt;ui-cascader-content class="ui-cascader-content" id="ui-cascader-xxxx" role="listbox"
+<span class="ln">7</span>    data-placement="bottom-start" style="position: fixed; left: …; top: …;"&gt;
+<span class="ln">8</span>    &lt;ui-cascader-column class="ui-cascader-column" data-depth="0" role="none"&gt;
+<span class="ln">9</span>      &lt;ui-cascader-option class="ui-cascader-option selected" role="option" tabindex="-1"
+<span class="ln">10</span>        data-ui-roving="true" aria-selected="true"&gt;江苏&lt;/ui-cascader-option&gt;
+<span class="ln">11</span>    &lt;/ui-cascader-column&gt;
+<span class="ln">12</span>    &lt;ui-cascader-column class="ui-cascader-column" data-depth="1" role="none"&gt;
+<span class="ln">13</span>      &lt;ui-cascader-option class="ui-cascader-option " role="option" tabindex="-1"
+<span class="ln">14</span>        data-ui-roving="true" aria-selected="false"&gt;南京&lt;/ui-cascader-option&gt;
+<span class="ln">15</span>    &lt;/ui-cascader-column&gt;
+<span class="ln">16</span>  &lt;/ui-cascader-content&gt;
+<span class="ln">17</span>&lt;/ui-cascader&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">cascader.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-cascader { position: relative; display: inline-block; }
+<span class="ln">2</span>.ui-cascader-trigger {
+<span class="ln">3</span>  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+<span class="ln">4</span>  min-width: 200px; height: 38px; padding: 0 12px;
+<span class="ln">5</span>  border: 1px solid @LINE; border-radius: 10px; background: @CARD;
+<span class="ln">6</span>  color: @INK; font: inherit; cursor: pointer; outline: none;
+<span class="ln">7</span>}
+<span class="ln">8</span>.ui-cascader-trigger[aria-expanded="true"] { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">9</span>.ui-cascader-placeholder { color: @INK3; }
+<span class="ln">10</span>.ui-cascader-content {
+<span class="ln">11</span>  display: flex; z-index: 70; padding: 6px;
+<span class="ln">12</span>  border: 1px solid @LINE; border-radius: 12px; background: @CARD;
+<span class="ln">13</span>  box-shadow: 0 16px 40px rgba(15,17,21,.16);
+<span class="ln">14</span>}
+<span class="ln">15</span>.ui-cascader-column {
+<span class="ln">16</span>  min-width: 120px; max-height: 240px; overflow: auto;
+<span class="ln">17</span>  display: flex; flex-direction: column; gap: 2px;
+<span class="ln">18</span>}
+<span class="ln">19</span>.ui-cascader-column + .ui-cascader-column { border-left: 1px solid @LINE; padding-left: 6px; }
+<span class="ln">20</span>.ui-cascader-option {
+<span class="ln">21</span>  padding: 7px 10px; border-radius: 8px; font-size: 13px;
+<span class="ln">22</span>  color: @INK2; cursor: pointer; outline: none;
+<span class="ln">23</span>}
+<span class="ln">24</span>.ui-cascader-option:focus { background: @SUB; color: @INK; }
+<span class="ln">25</span>.ui-cascader-option.selected { color: @A; font-weight: 600; }
+<span class="ln">26</span>.ui-cascader-option.disabled { color: @INK3; cursor: not-allowed; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>路径是数组</h4><p>回传的是「每一级 value」的数组，不是拼接好的字符串；要展示文案请自己按 options 查 label，或直接用组件触发器里的文案逻辑。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>方向键跨列</h4><p>所有列的选项共用一套 roving，<kbd>↑</kbd><kbd>↓</kbd> 在当前列移动，到底部会走到下一列；没有专门的「换列」按键。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>面板会超出视口</h4><p>面板用 fixed 定位并做了翻转，但列多时可能被视口高度截断，请在自己的皮肤里限制列高（示例给了 <code>max-height</code>）。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器 <code>role="combobox"</code> + <code>aria-expanded</code> + <code>aria-controls</code>；面板 <code>role="listbox"</code>，选项 <code>role="option"</code> + <code>aria-selected</code>；<kbd>↑</kbd><kbd>↓</kbd> 移动、<kbd>Enter</kbd>/<kbd>Space</kbd> 选中、<kbd>Esc</kbd> 关闭并回焦触发器。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>读屏不会告诉你「现在在第几列」，层级较深时建议在触发器上补 <code>aria-describedby</code> 说明这是几级选择，或改用带文字说明的弹窗式选择。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="infinite-scroll.html"><span class="dir">← 上一篇</span><span class="name">InfiniteScroll 触底加载</span></a>
+  <a class="next" href="treeselect.html"><span class="dir">下一篇 →</span><span class="name">TreeSelect 树形下拉</span></a>
+</div>

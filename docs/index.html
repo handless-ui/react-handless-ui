@@ -8,7 +8,7 @@
 <meta name="description" content="react-handless-ui：零样式、状态即 class 的 React 无头组件库。三十个组件分为五类：基础控件（Switch、Radio、Check、Input、Popup）、表单控件（Select、MultiSelect、Combobox、Slider、Otp、NumberInput、TagInput、Rating、FileUpload、Mention）、浮层（Dialog、AlertDialog、Drawer、Popover、DropdownMenu、ContextMenu、Toast）、折叠与导航（Collapsible、Accordion、Tabs）、数据展示（Tree、VirtualList、InfiniteScroll、Cascader、TreeSelect）。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./assets/css/docs.css?v=7679490c">
+<link rel="stylesheet" href="./assets/css/docs.css?v=a896dd8a">
 </head>
 <body class="home">
 <input type="checkbox" id="mnav" class="mnav-cb" hidden>
@@ -25,7 +25,7 @@
       <a href="./components/switch.html" class="">组件</a>
     </nav>
     <div class="topbar-right">
-      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.4.0</a>
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.5.0</a>
       <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -75,7 +75,21 @@
     <a href="./components/contextmenu.html" class="">ContextMenu 右键菜单 <span class="v">21</span></a>
     <a href="./components/toast.html" class="">Toast 轻提示 <span class="v">22</span></a>
   </div>
-      <div class="side-note">
+  <div class="side-group">
+    <h5>折叠与导航</h5>
+    <a href="./components/collapsible.html" class="">Collapsible 折叠面板 <span class="v">23</span></a>
+    <a href="./components/accordion.html" class="">Accordion 手风琴 <span class="v">24</span></a>
+    <a href="./components/tabs.html" class="">Tabs 标签页 <span class="v">25</span></a>
+  </div>
+  <div class="side-group">
+    <h5>数据展示</h5>
+    <a href="./components/tree.html" class="">Tree 树形选择 <span class="v">26</span></a>
+    <a href="./components/virtuallist.html" class="">VirtualList 虚拟列表 <span class="v">27</span></a>
+    <a href="./components/infinite-scroll.html" class="">InfiniteScroll 触底加载 <span class="v">28</span></a>
+    <a href="./components/cascader.html" class="">Cascader 级联选择 <span class="v">29</span></a>
+    <a href="./components/treeselect.html" class="">TreeSelect 树形下拉 <span class="v">30</span></a>
+  </div>
+  <div class="side-note">
     <b>无样式设计</b>
     组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
   </div>
@@ -98,7 +112,7 @@
         <a class="btn" href="./components/switch.html">浏览组件</a>
       </div>
       <div class="hero-meta">
-        <span><i></i>22 个组件</span>
+        <span><i></i>30 个组件</span>
         <span><i></i>0 行默认 CSS</span>
         <span><i></i>TypeScript 类型</span>
         <span><i></i>MIT License</span>
@@ -301,7 +315,173 @@
       </a>
       </div>
     </div>
-    <div class="comp-group"><div class="comp-group">
+    <div class="comp-group">
+      <div class="comp-group-head"><h3>折叠与导航</h3><span class="count">03</span><span class="rule"></span></div>
+      <div class="component-grid">
+      <a class="comp-card" href="./components/collapsible.html">
+        <span class="idx">23 / COLLAPSIBLE</span>
+        <h3>Collapsible <span class="zh">折叠面板</span></h3>
+        <p>单块内容开合，aria-expanded 自带</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/accordion.html">
+        <span class="idx">24 / ACCORDION</span>
+        <h3>Accordion <span class="zh">手风琴</span></h3>
+        <p>多项折叠，单开 / 多开可选</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/tabs.html">
+        <span class="idx">25 / TABS</span>
+        <h3>Tabs <span class="zh">标签页</span></h3>
+        <p>横向 / 纵向，方向键即切换</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group">
+      <div class="comp-group-head"><h3>数据展示</h3><span class="count">05</span><span class="rule"></span></div>
+      <div class="component-grid">
+      <a class="comp-card" href="./components/tree.html">
+        <span class="idx">26 / TREE</span>
+        <h3>Tree <span class="zh">树形选择</span></h3>
+        <p>层级展开与多选，aria-level 齐全</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/virtuallist.html">
+        <span class="idx">27 / VIRTUALLIST</span>
+        <h3>VirtualList <span class="zh">虚拟列表</span></h3>
+        <p>固定行高，几千条也不卡</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/infinite-scroll.html">
+        <span class="idx">28 / INFINITESCROLL</span>
+        <h3>InfiniteScroll <span class="zh">触底加载</span></h3>
+        <p>滚到底部触发一次，loading 去重</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/cascader.html">
+        <span class="idx">29 / CASCADER</span>
+        <h3>Cascader <span class="zh">级联选择</span></h3>
+        <p>多列联动，叶子才提交</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      <a class="comp-card" href="./components/treeselect.html">
+        <span class="idx">30 / TREESELECT</span>
+        <h3>TreeSelect <span class="zh">树形下拉</span></h3>
+        <p>触发器 + 可选树，点叶子选中</p>
+        <span class="go">查看文档 <span>→</span></span>
+      </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Quick start</span>
+        <h2>三行代码，<br>接上你自己的皮肤。</h2>
+      </div>
+      <p>安装后按需引入组件，写一份属于你项目的 CSS，就能得到和设计稿完全一致的控件。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="no"></span>
+        <div>
+          <h4>安装</h4>
+          <p>支持 npm / pnpm / yarn，React 18 及以上。</p>
+          <div class="code ">
+<div class="code-head"><span class="file">terminal</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>npm install --save react-handless-ui</code></pre>
+</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="no"></span>
+        <div>
+          <h4>在组件中使用</h4>
+          <p>受控写法：把 value 与 onChange 接到你的 state 上。</p>
+          <div class="code ">
+<div class="code-head"><span class="file">NightMode.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiSwitch } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function NightMode() {
+<span class="ln">5</span>    const [on, setOn] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiSwitch value={on} onChange={next =&gt; setOn(next)}&gt;
+<span class="ln">9</span>            夜间模式
+<span class="ln">10</span>        &lt;/UiSwitch&gt;
+<span class="ln">11</span>    );
+<span class="ln">12</span>}</code></pre>
+</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="no"></span>
+        <div>
+          <h4>补上样式</h4>
+          <p>组件输出的是 <code>&lt;ui-switch class="ui-switch on"&gt;</code>，按状态类名写 CSS 即可。</p>
+          <div class="code ">
+<div class="code-head"><span class="file">switch.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>.ui-switch { display: inline-flex; width: 46px; height: 26px; padding: 3px;
+<span class="ln">2</span>    border-radius: 999px; background: #d9dde5; transition: background .2s; }
+<span class="ln">3</span>.ui-switch.on { background: #2b4bf2; }
+<span class="ln">4</span>.ui-switch::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+<span class="ln">5</span>.ui-switch.on::after { transform: translateX(20px); }</code></pre>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Contract</span>
+        <h2>一份稳定的<br>状态类名契约。</h2>
+      </div>
+      <p>所有组件都遵循同一套命名：根元素带组件名，选中或开启时追加状态 class。你的样式只依赖这份契约，升级不会破坏界面。</p>
+    </div>
+    <div class="table-wrap"><table class="api">
+      <thead><tr><th>组件</th><th>根元素</th><th>开启 / 选中</th><th>关闭 / 未选</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Switch</td><td class="type">&lt;ui-switch&gt;</td><td>ui-switch <b>on</b></td><td>ui-switch <b>off</b></td></tr>
+        <tr><td class="name">RadioGroup / Radio</td><td class="type">&lt;ui-radio-group&gt; / &lt;ui-radio&gt;</td><td>ui-radio <b>checked</b></td><td>ui-radio <b>unchecked</b></td></tr>
+        <tr><td class="name">CheckGroup / Check</td><td class="type">&lt;ui-check-group&gt; / &lt;ui-check&gt;</td><td>ui-check <b>checked</b></td><td>ui-check <b>unchecked</b></td></tr>
+        <tr><td class="name">Input</td><td class="type">&lt;input class="ui-input"&gt;</td><td colspan="2">原生 input，聚焦状态交给 <b>:focus</b></td></tr>
+        <tr><td class="name">Popup</td><td class="type">&lt;ui-popup&gt;</td><td colspan="2">行内 style 控制显隐与透明度</td></tr>
+        <tr><td class="name">Select / MultiSelect</td><td class="type">&lt;ui-select&gt;</td><td>ui-select-item <b>selected</b> / <b>checked</b></td><td>ui-select-item <b>unselected</b> / <b>unchecked</b>，面板 <b>open</b> / <b>closed</b></td></tr>
+        <tr><td class="name">Combobox</td><td class="type">&lt;ui-combobox&gt;</td><td colspan="2">面板 <b>open</b> / <b>closed</b>，选项状态同上</td></tr>
+        <tr><td class="name">Slider</td><td class="type">&lt;ui-slider&gt;</td><td colspan="2">值在 <b>data-values</b> 与 <b>--ui-slider-from / to</b> 变量上</td></tr>
+        <tr><td class="name">Rating</td><td class="type">&lt;ui-rating&gt;</td><td>星星 <b>filled</b> / <b>half</b></td><td>星星无状态（未填充）</td></tr>
+        <tr><td class="name">Otp / NumberInput / TagInput / FileUpload / Mention</td><td class="type">各自的 <b>ui-*</b> 根标签</td><td colspan="2">状态在 <b>data-state</b> / <b>data-filled</b> / <b>data-count</b> 等 data 属性上</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Start building</span>
+        <h2>先看一个组件，<br>再决定要不要用。</h2>
+      </div>
+      <p>从开关开始是最快的：一个受控布尔值、一段 20 行的 CSS，你就能判断它是否适合你的项目。</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="./components/switch.html">Switch 组件文档 →</a>
+      <a class="btn" href="./guide/styling.html">看看样式怎么写</a>
+      <a class="btn" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
 </main>
 
 
@@ -334,11 +514,11 @@
   </div>
   <div class="footer-bottom">
     <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
-    <span>v0.4.0 · MIT License</span>
+    <span>v0.5.0 · MIT License</span>
   </div>
 </footer>
 
-<script src="./assets/js/docs.js?v=7679490c"></script>
+<script src="./assets/js/docs.js?v=a896dd8a"></script>
 <script src="./assets/js/runtime.js" data-base="./" data-demo="assets/js/demos.js"></script>
 
 </body>

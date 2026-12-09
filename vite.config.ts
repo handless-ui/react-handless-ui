@@ -7,16 +7,18 @@ export default defineConfig({
         host: "0.0.0.0"
     },
     plugins: [
-        react({ // React插件
+        react({
             jsxRuntime: "classic"
         }),
     ],
     build: {
         rollupOptions: {
-            external: ["react"],
+            // react-dom 也要外部化：Portal 用 createPortal，打进包里会变成两份运行时
+            external: ["react", "react-dom"],
             output: {
                 globals: {
-                    react: "React"
+                    react: "React",
+                    "react-dom": "ReactDOM"
                 }
             }
         },

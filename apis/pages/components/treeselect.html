@@ -1,0 +1,151 @@
+<!--meta {"title": "TreeSelect 树形下拉 · react-handless-ui 文档", "desc": "树形下拉：触发器 + 面板里的一棵可选树，点有子节点的行是展开，点叶子才选中并收起，适合部门、类目这类层级数据。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>TreeSelect 树形下拉</span></div>
+<div class="doc-head">
+  <span class="idx">30 / TREESELECT</span>
+  <h1>TreeSelect<span>树形下拉</span></h1>
+  <p>树形下拉：触发器 + 面板里的一棵可选树，点有子节点的行是展开，点叶子才选中并收起，适合部门、类目这类层级数据。</p>
+  <div class="tags"><span class="tag cat">数据展示</span><span class="tag accent">v0.5.0</span><span class="tag ">树 + 下拉</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="treeselect"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>受控：<code>value</code> 是选中的节点 key；面板展开默认由组件内部维护（可用 <code>defaultExpanded</code> 给初始值），也可以传 <code>open</code> + <code>onOpenChange</code> 完全受控。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">tree-select.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiTreeSelect } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const options = [
+<span class="ln">5</span>    { key: "product", label: "产品部", children: [
+<span class="ln">6</span>        { key: "design", label: "设计组" },
+<span class="ln">7</span>        { key: "pm", label: "产品组" }
+<span class="ln">8</span>    ] },
+<span class="ln">9</span>    { key: "tech", label: "技术部", children: [
+<span class="ln">10</span>        { key: "fe", label: "前端组" }
+<span class="ln">11</span>    ] }
+<span class="ln">12</span>];
+<span class="ln">13</span>
+<span class="ln">14</span>function Department() {
+<span class="ln">15</span>    const [value, setValue] = useState("");
+<span class="ln">16</span>
+<span class="ln">17</span>    return (
+<span class="ln">18</span>        &lt;UiTreeSelect
+<span class="ln">19</span>            options={options}
+<span class="ln">20</span>            value={value}
+<span class="ln">21</span>            onSelect={setValue}
+<span class="ln">22</span>            defaultExpanded={["product"]}
+<span class="ln">23</span>            placeholder="选择部门"
+<span class="ln">24</span>            ariaLabel="部门"
+<span class="ln">25</span>        /&gt;
+<span class="ln">26</span>    );
+<span class="ln">27</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">options</td><td class="type">TreeNodeData[]</td><td class="req">[]</td><td>树数据。</td></tr>
+<tr><td class="name">value</td><td class="type">string</td><td class="req">—</td><td>选中的节点 key。</td></tr>
+<tr><td class="name">onSelect</td><td class="type">(key: string) =&amp;gt; void</td><td class="req">—</td><td>点到叶子时回调，随后收起。</td></tr>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>面板展开状态；不传时由组件内部维护，传了即受控。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>展开状态变化。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td class="req">'请选择'</td><td>未选时的文案。</td></tr>
+<tr><td class="name">defaultExpanded</td><td class="type">string[]</td><td class="req">[]</td><td>初始展开项。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>外层 <code>ui-tree-select</code>，触发器 <code>ui-tree-select-trigger</code> 是 <code>role="combobox"</code>；面板 <code>ui-tree-select-content</code> 是 <code>role="tree"</code>，节点结构同 Tree。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-tree-select class="ui-tree-select open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-tree-select-trigger class="ui-tree-select-trigger" role="combobox" tabindex="0"
+<span class="ln">3</span>    aria-haspopup="tree" aria-expanded="true" aria-controls="ui-tree-select-xxxx"&gt;
+<span class="ln">4</span>    &lt;span class="ui-tree-select-value"&gt;前端组&lt;/span&gt;
+<span class="ln">5</span>    &lt;span class="ui-tree-select-arrow" aria-hidden="true"&gt;▾&lt;/span&gt;
+<span class="ln">6</span>  &lt;/ui-tree-select-trigger&gt;
+<span class="ln">7</span>  &lt;ui-tree-select-content class="ui-tree-select-content" id="ui-tree-select-xxxx" role="tree"
+<span class="ln">8</span>    data-placement="bottom-start" style="position: fixed; left: …; top: …;"&gt;
+<span class="ln">9</span>    &lt;ui-tree-select-item class="ui-tree-select-item" data-depth="0" role="none"&gt;
+<span class="ln">10</span>      &lt;ui-tree-select-node class="ui-tree-select-node open" role="treeitem" aria-level="1"
+<span class="ln">11</span>        aria-expanded="true" aria-selected="false" data-ui-roving="true" tabindex="-1"&gt;
+<span class="ln">12</span>        &lt;ui-tree-select-toggle class="ui-tree-select-toggle" aria-hidden="true"&gt;−&lt;/ui-tree-select-toggle&gt;
+<span class="ln">13</span>        &lt;ui-tree-select-label class="ui-tree-select-label"&gt;技术部&lt;/ui-tree-select-label&gt;
+<span class="ln">14</span>      &lt;/ui-tree-select-node&gt;
+<span class="ln">15</span>      &lt;ui-tree-select-group class="ui-tree-select-group" role="group"&gt;…&lt;/ui-tree-select-group&gt;
+<span class="ln">16</span>    &lt;/ui-tree-select-item&gt;
+<span class="ln">17</span>  &lt;/ui-tree-select-content&gt;
+<span class="ln">18</span>&lt;/ui-tree-select&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">treeselect.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-tree-select { position: relative; display: inline-block; }
+<span class="ln">2</span>.ui-tree-select-trigger {
+<span class="ln">3</span>  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+<span class="ln">4</span>  min-width: 200px; height: 38px; padding: 0 12px;
+<span class="ln">5</span>  border: 1px solid @LINE; border-radius: 10px; background: @CARD;
+<span class="ln">6</span>  color: @INK; font: inherit; cursor: pointer; outline: none;
+<span class="ln">7</span>}
+<span class="ln">8</span>.ui-tree-select-trigger[aria-expanded="true"] { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">9</span>.ui-tree-select-arrow { color: @INK3; }
+<span class="ln">10</span>.ui-tree-select-placeholder { color: @INK3; }
+<span class="ln">11</span>.ui-tree-select-content {
+<span class="ln">12</span>  z-index: 70; min-width: 220px; max-height: 300px; overflow: auto; padding: 6px;
+<span class="ln">13</span>  border: 1px solid @LINE; border-radius: 12px; background: @CARD;
+<span class="ln">14</span>  box-shadow: 0 16px 40px rgba(15,17,21,.16);
+<span class="ln">15</span>}
+<span class="ln">16</span>.ui-tree-select-item { display: block; }
+<span class="ln">17</span>.ui-tree-select-node {
+<span class="ln">18</span>  display: flex; align-items: center; gap: 6px; padding: 7px 8px;
+<span class="ln">19</span>  border-radius: 8px; font-size: 13px; color: @INK2; cursor: pointer; outline: none;
+<span class="ln">20</span>}
+<span class="ln">21</span>.ui-tree-select-node:focus { background: @SUB; color: @INK; }
+<span class="ln">22</span>.ui-tree-select-node.selected { color: @A; font-weight: 600; }
+<span class="ln">23</span>.ui-tree-select-toggle { width: 16px; display: inline-grid; place-items: center; color: @INK3; font-size: 12px; }
+<span class="ln">24</span>.ui-tree-select-toggle.empty { visibility: hidden; }
+<span class="ln">25</span>.ui-tree-select-group { padding-left: 16px; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>只能选叶子</h4><p>点到有子节点的行只会展开/收起，不会选中；需要「父级也能选」请改用 Tree 或 Cascader。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>面板不虚拟化</h4><p>节点很多时面板会一次性渲染，建议限制数据规模或自行改成懒加载 <code>items</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>展开状态可选受控</h4><p>默认由组件内部维护，可用 <code>defaultExpanded</code> 给初始展开项；需要持久化时传 <code>open</code> 并接 <code>onOpenChange</code> 即可完全受控。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器 <code>role="combobox"</code> + <code>aria-haspopup="tree"</code> + <code>aria-expanded</code>；面板 <code>role="tree"</code>，节点带 <code>aria-level</code> / <code>aria-expanded</code> / <code>aria-selected</code>；<kbd>↑</kbd><kbd>↓</kbd> 移动，<kbd>→</kbd> 展开、<kbd>←</kbd> 收起，<kbd>Enter</kbd> 选中，<kbd>Esc</kbd> 关闭并回焦触发器。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>选中项只有文案，没有层级路径；如果同名节点可能出现在不同分支，请在 <code>ariaLabel</code> 或外层说明里补上区分信息。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="cascader.html"><span class="dir">← 上一篇</span><span class="name">Cascader 级联选择</span></a>
+</div>

@@ -1,0 +1,123 @@
+<!--meta {"title": "Accordion 手风琴 · react-handless-ui 文档", "desc": "手风琴：多个可折叠项，支持单开或多开，触发器之间用方向键移动，面板自动关联 aria-labelledby。", "section": "components", "demos": true, "toc": "inline"}-->
+<div class="breadcrumb"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Accordion 手风琴</span></div>
+<div class="doc-head">
+  <span class="idx">24 / ACCORDION</span>
+  <h1>Accordion<span>手风琴</span></h1>
+  <p>手风琴：多个可折叠项，支持单开或多开，触发器之间用方向键移动，面板自动关联 aria-labelledby。</p>
+  <div class="tags"><span class="tag cat">折叠与导航</span><span class="tag accent">v0.5.0</span><span class="tag ">多项折叠</span><span class="tag ">无样式</span><span class="tag ">键盘 + ARIA</span></div>
+{{toc}}
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="accordion"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>受控：<code>value</code> 是展开的 key 数组，<code>onChange</code> 回传完整数组；<code>multiple</code> 决定能否多开。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">accordion.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiAccordion } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>const items = [
+<span class="ln">5</span>    { key: "account", title: "账号与安全" },
+<span class="ln">6</span>    { key: "notify", title: "通知设置" },
+<span class="ln">7</span>    { key: "billing", title: "账单与发票" }
+<span class="ln">8</span>];
+<span class="ln">9</span>
+<span class="ln">10</span>function Settings() {
+<span class="ln">11</span>    const [value, setValue] = useState(["account"]);
+<span class="ln">12</span>
+<span class="ln">13</span>    return (
+<span class="ln">14</span>        &lt;UiAccordion
+<span class="ln">15</span>            items={items}
+<span class="ln">16</span>            value={value}
+<span class="ln">17</span>            onChange={setValue}
+<span class="ln">18</span>            multiple
+<span class="ln">19</span>        &gt;
+<span class="ln">20</span>            {(item, open) =&gt; (open ? &lt;p&gt;{item.title} 的具体说明。&lt;/p&gt; : null)}
+<span class="ln">21</span>        &lt;/UiAccordion&gt;
+<span class="ln">22</span>    );
+<span class="ln">23</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">items</td><td class="type">AccordionItemData[]</td><td class="req">[]</td><td>每项：<code>key</code> / <code>title</code> / <code>disabled</code>。</td></tr>
+<tr><td class="name">value</td><td class="type">string[]</td><td class="req">[]</td><td>展开的 key 列表。</td></tr>
+<tr><td class="name">onChange</td><td class="type">(value: string[]) =&amp;gt; void</td><td class="req">—</td><td>展开项变化时回传完整数组。</td></tr>
+<tr><td class="name">multiple</td><td class="type">boolean</td><td class="req">false</td><td>是否允许多项同时展开。</td></tr>
+<tr><td class="name">children</td><td class="type">(item, open) =&amp;gt; ReactNode</td><td class="req">—</td><td>面板内容。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>整组无障碍名称（可选，一般不传）。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>每一项是 <code>ui-accordion-item</code>，触发器 <code>ui-accordion-trigger</code> 参与 roving（<code>data-ui-roving</code>），面板 <code>ui-accordion-panel</code> 带 <code>role="region"</code>。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-accordion class="ui-accordion" role="presentation"&gt;
+<span class="ln">2</span>  &lt;ui-accordion-item class="ui-accordion-item open" data-state="open" data-key="account"&gt;
+<span class="ln">3</span>    &lt;ui-accordion-trigger class="ui-accordion-trigger" id="…-trigger" role="button" tabindex="0"
+<span class="ln">4</span>      data-ui-roving="true" aria-expanded="true" aria-controls="…-panel"&gt;账号与安全&lt;/ui-accordion-trigger&gt;
+<span class="ln">5</span>    &lt;ui-accordion-panel class="ui-accordion-panel" id="…-panel" role="region"
+<span class="ln">6</span>      aria-labelledby="…-trigger"&gt;…&lt;/ui-accordion-panel&gt;
+<span class="ln">7</span>  &lt;/ui-accordion-item&gt;
+<span class="ln">8</span>  &lt;ui-accordion-item class="ui-accordion-item closed" data-state="closed" data-key="notify"&gt;…&lt;/ui-accordion-item&gt;
+<span class="ln">9</span>&lt;/ui-accordion&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">accordion.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-accordion { border: 1px solid @LINE; border-radius: 12px; overflow: hidden; }
+<span class="ln">2</span>.ui-accordion-item + .ui-accordion-item { border-top: 1px solid @LINE; }
+<span class="ln">3</span>.ui-accordion-trigger {
+<span class="ln">4</span>  width: 100%; display: flex; align-items: center; justify-content: space-between;
+<span class="ln">5</span>  padding: 12px 14px; background: @CARD; color: @INK; font: inherit;
+<span class="ln">6</span>  cursor: pointer; outline: none; border: 0;
+<span class="ln">7</span>}
+<span class="ln">8</span>.ui-accordion-trigger[aria-expanded="true"] { color: @A; background: @SUB; }
+<span class="ln">9</span>.ui-accordion-trigger.disabled, .ui-accordion-item.disabled .ui-accordion-trigger { opacity: .55; cursor: not-allowed; }
+<span class="ln">10</span>.ui-accordion-panel {
+<span class="ln">11</span>  padding: 0 14px 14px; background: @SUB;
+<span class="ln">12</span>  font-size: 13px; color: @INK2; line-height: 1.7;
+<span class="ln">13</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>一次只开一个是默认</h4><p><code>multiple=false</code> 时打开新项会自动收起旧的，<code>onChange</code> 始终回传完整数组，别只处理增量。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>内容是函数 / 插槽</h4><p>面板内容不是 children 节点，而是按 <code>(item, open)</code> 渲染的函数 / 作用域插槽；关闭项不会渲染内容。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>每个触发器 <code>role="button"</code> + <code>aria-expanded</code> + <code>aria-controls</code>；触发器是 roving 组，<kbd>↑</kbd><kbd>↓</kbd> 移动、<kbd>Home</kbd><kbd>End</kbd> 跳首尾；面板 <code>role="region"</code> + <code>aria-labelledby</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>标题请保持简短且唯一；面板里的内容较多时，建议在面板开头给一个可读的小标题，避免读屏一进来就听正文。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="collapsible.html"><span class="dir">← 上一篇</span><span class="name">Collapsible 折叠面板</span></a>
+  <a class="next" href="tabs.html"><span class="dir">下一篇 →</span><span class="name">Tabs 标签页</span></a>
+</div>

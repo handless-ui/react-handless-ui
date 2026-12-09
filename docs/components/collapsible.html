@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collapsible 折叠面板 · react-handless-ui 文档</title>
+<meta name="description" content="折叠面板：一个触发器加一块可开合的内容，触发器带 aria-expanded，适合「展开更多」「高级设置」这类场景。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=a896dd8a">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span>
+      <span class="brand-name">react-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="btn small" href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 0.5.0</a>
+      <a class="btn small" href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class="">概览 <span class="v">↗</span></a>
+    <a href="../guide/installation.html" class="">安装与引入</a>
+    <a href="../guide/styling.html" class="">自定义样式</a>
+  </div>
+  <div class="side-group">
+    <h5>基础控件</h5>
+    <a href="../components/switch.html" class="">Switch 开关 <span class="v">01</span></a>
+    <a href="../components/radio.html" class="">Radio 单选 <span class="v">02</span></a>
+    <a href="../components/check.html" class="">Check 多选 <span class="v">03</span></a>
+    <a href="../components/input.html" class="">Input 输入框 <span class="v">04</span></a>
+    <a href="../components/popup.html" class="">Popup 弹出层 <span class="v">05</span></a>
+  </div>
+  <div class="side-group">
+    <h5>表单控件</h5>
+    <a href="../components/select.html" class="">Select 下拉选择 <span class="v">06</span></a>
+    <a href="../components/multiselect.html" class="">MultiSelect 下拉多选 <span class="v">07</span></a>
+    <a href="../components/combobox.html" class="">Combobox 可输入下拉 <span class="v">08</span></a>
+    <a href="../components/slider.html" class="">Slider 滑块 <span class="v">09</span></a>
+    <a href="../components/otp.html" class="">Otp 验证码 <span class="v">10</span></a>
+    <a href="../components/numberinput.html" class="">NumberInput 数字输入 <span class="v">11</span></a>
+    <a href="../components/taginput.html" class="">TagInput 标签输入 <span class="v">12</span></a>
+    <a href="../components/rating.html" class="">Rating 评分 <span class="v">13</span></a>
+    <a href="../components/fileupload.html" class="">FileUpload 文件上传 <span class="v">14</span></a>
+    <a href="../components/mention.html" class="">Mention 提及输入 <span class="v">15</span></a>
+  </div>
+  <div class="side-group">
+    <h5>浮层</h5>
+    <a href="../components/dialog.html" class="">Dialog 对话框 <span class="v">16</span></a>
+    <a href="../components/alertdialog.html" class="">AlertDialog 确认弹窗 <span class="v">17</span></a>
+    <a href="../components/drawer.html" class="">Drawer 抽屉 <span class="v">18</span></a>
+    <a href="../components/popover.html" class="">Popover 气泡浮层 <span class="v">19</span></a>
+    <a href="../components/dropdownmenu.html" class="">DropdownMenu 下拉菜单 <span class="v">20</span></a>
+    <a href="../components/contextmenu.html" class="">ContextMenu 右键菜单 <span class="v">21</span></a>
+    <a href="../components/toast.html" class="">Toast 轻提示 <span class="v">22</span></a>
+  </div>
+  <div class="side-group">
+    <h5>折叠与导航</h5>
+    <a href="../components/collapsible.html" class="active">Collapsible 折叠面板 <span class="v">23</span></a>
+    <a href="../components/accordion.html" class="">Accordion 手风琴 <span class="v">24</span></a>
+    <a href="../components/tabs.html" class="">Tabs 标签页 <span class="v">25</span></a>
+  </div>
+  <div class="side-group">
+    <h5>数据展示</h5>
+    <a href="../components/tree.html" class="">Tree 树形选择 <span class="v">26</span></a>
+    <a href="../components/virtuallist.html" class="">VirtualList 虚拟列表 <span class="v">27</span></a>
+    <a href="../components/infinite-scroll.html" class="">InfiniteScroll 触底加载 <span class="v">28</span></a>
+    <a href="../components/cascader.html" class="">Cascader 级联选择 <span class="v">29</span></a>
+    <a href="../components/treeselect.html" class="">TreeSelect 树形下拉 <span class="v">30</span></a>
+  </div>
+  <div class="side-note">
+    <b>无样式设计</b>
+    组件只输出交互与状态 class，不附带任何默认 CSS，界面完全由你控制。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="breadcrumb"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Collapsible 折叠面板</span></div>
+<div class="doc-head">
+  <span class="idx">23 / COLLAPSIBLE</span>
+  <h1>Collapsible<span>折叠面板</span></h1>
+  <p>折叠面板：一个触发器加一块可开合的内容，触发器带 aria-expanded，适合「展开更多」「高级设置」这类场景。</p>
+  <div class="tags"><span class="tag cat">折叠与导航</span><span class="tag accent">v0.5.0</span><span class="tag ">单块折叠</span><span class="tag ">无样式</span><span class="tag ">aria-expanded</span></div>
+<div class="toc" data-toc>
+<h6>本页目录</h6>
+<a href="#preview">交互预览</a>
+<a href="#usage">基础用法</a>
+<a href="#props">属性</a>
+<a href="#dom">渲染结构</a>
+<a href="#style">自定义样式</a>
+<a href="#notes">注意事项</a>
+<a href="#a11y">无障碍</a>
+</div>
+
+</div>
+
+<section class="doc-section" id="preview">
+  <h2><span class="n">01</span>交互预览</h2>
+  <div class="preview">
+    <div class="preview-bar"><span class="live"></span><span>Live preview</span><span class="spacer"></span><span class="preview-state">真实组件 · 可交互</span></div>
+    <div class="preview-body"><div class="demo-skin"><div data-demo="collapsible"></div></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="usage">
+  <h2><span class="n">02</span>基础用法</h2>
+  <p>受控：<code>open</code> 接 state，点击或按 Enter / Space 都会通过 <code>onOpenChange</code> 回传。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">collapsible.jsx</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { useState } from "react";
+<span class="ln">2</span>import { UiCollapsible } from "react-handless-ui";
+<span class="ln">3</span>
+<span class="ln">4</span>function Advanced() {
+<span class="ln">5</span>    const [open, setOpen] = useState(false);
+<span class="ln">6</span>
+<span class="ln">7</span>    return (
+<span class="ln">8</span>        &lt;UiCollapsible
+<span class="ln">9</span>            open={open}
+<span class="ln">10</span>            onOpenChange={setOpen}
+<span class="ln">11</span>            trigger={&lt;span&gt;高级设置&lt;/span&gt;}
+<span class="ln">12</span>        &gt;
+<span class="ln">13</span>            只有需要的人才会展开这一段说明。
+<span class="ln">14</span>        &lt;/UiCollapsible&gt;
+<span class="ln">15</span>    );
+<span class="ln">16</span>}</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="props">
+  <h2><span class="n">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / Prop</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">open</td><td class="type">boolean</td><td class="req">false</td><td>是否展开。</td></tr>
+<tr><td class="name">onOpenChange</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>触发器点击、Enter / Space 都会走这里。</td></tr>
+<tr><td class="name">trigger</td><td class="type">ReactNode</td><td class="req">—</td><td>触发器内容。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>禁用，触发器不可聚焦、不响应。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>内容区的无障碍名称。</td></tr>
+<tr><td class="name">children</td><td class="type">ReactNode</td><td class="req">—</td><td>展开后显示的内容。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="doc-section" id="dom">
+  <h2><span class="n">04</span>渲染结构</h2>
+  <p>根节点 <code>ui-collapsible</code> 带开合状态；触发器 <code>ui-collapsible-trigger</code> 是 <code>role="button"</code>；内容 <code>ui-collapsible-content</code> 在展开时才有。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">dom.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-collapsible class="ui-collapsible open" data-state="open"&gt;
+<span class="ln">2</span>  &lt;ui-collapsible-trigger class="ui-collapsible-trigger" role="button" tabindex="0"
+<span class="ln">3</span>    aria-expanded="true" aria-controls="ui-collapsible-xxxx"&gt;高级设置&lt;/ui-collapsible-trigger&gt;
+<span class="ln">4</span>  &lt;ui-collapsible-content class="ui-collapsible-content" id="ui-collapsible-xxxx"
+<span class="ln">5</span>    role="region" aria-label="高级设置"&gt;…&lt;/ui-collapsible-content&gt;
+<span class="ln">6</span>&lt;/ui-collapsible&gt;</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="style" data-toc-label="自定义样式">
+  <h2><span class="n">05</span>让它看起来像你的产品</h2>
+  <p>以下 CSS 即文档站预览所用皮肤，可直接作为起点。</p>
+  <div class="code ">
+  <div class="code-head"><span class="file">collapsible.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-collapsible { display: grid; gap: 8px; }
+<span class="ln">2</span>.ui-collapsible-trigger {
+<span class="ln">3</span>  display: flex; align-items: center; justify-content: space-between;
+<span class="ln">4</span>  padding: 10px 12px; border: 1px solid @LINE; border-radius: 10px;
+<span class="ln">5</span>  background: @CARD; color: @INK; font: inherit; cursor: pointer; outline: none;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-collapsible-trigger[aria-expanded="true"] { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">8</span>.ui-collapsible-content {
+<span class="ln">9</span>  padding: 12px; border: 1px solid @LINE; border-radius: 10px;
+<span class="ln">10</span>  background: @SUB; font-size: 13px; color: @INK2; line-height: 1.7;
+<span class="ln">11</span>}
+<span class="ln">12</span>.ui-collapsible.disabled .ui-collapsible-trigger { opacity: .55; cursor: not-allowed; }</code></pre>
+</div>
+</section>
+
+<section class="doc-section" id="notes">
+  <h2><span class="n">06</span>注意事项</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>关闭即卸载</h4><p>内容区在关闭时从 DOM 移除，展开状态里填的表单不会保留；需要保活请自己控制内容层，别依赖组件状态。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>没有动画</h4><p>组件只管开合与 ARIA，展开动画请在 <code>.ui-collapsible-content</code> 上写 animation 或用业务层的 presence。</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section" id="a11y" data-toc-label="无障碍">
+  <h2><span class="n">07</span>无障碍说明</h2>
+<div style="display:grid;gap:14px">
+    <div class="callout"><span class="bar"></span><div class="body"><h4>已内置</h4><p>触发器 <code>role="button"</code> + <code>aria-expanded</code> + <code>aria-controls</code>，Enter / Space 可切换；内容区 <code>role="region"</code> 并接受 <code>ariaLabel</code>。</p></div></div>
+    <div class="callout"><span class="bar"></span><div class="body"><h4>还需要你补</h4><p>触发器文案要能独立表意（不要只写「展开」）；内容区若有标题，建议用 <code>aria-labelledby</code> 指向标题而不是 ariaLabel。</p></div></div>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="toast.html"><span class="dir">← 上一篇</span><span class="name">Toast 轻提示</span></a>
+  <a class="next" href="accordion.html"><span class="dir">下一篇 →</span><span class="name">Accordion 手风琴</span></a>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="react-handless-ui"></span><span class="brand-name">react-handless-ui</span></a>
+      <p>面向 React 的无头组件库。把状态、键盘与交互逻辑做成可组合的积木，让界面回到设计本身。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/react-handless-ui" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.npmjs.com/package/react-handless-ui" target="_blank" rel="noopener">npm 包</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+      <a href="https://github.com/handless-ui/react-handless-ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · Built with plain HTML, CSS and a little JavaScript.</span>
+    <span>v0.5.0 · MIT License</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=a896dd8a"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

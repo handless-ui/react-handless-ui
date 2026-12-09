@@ -55,3 +55,19 @@ v0.4.0:
         5、下拉菜单 DropdownMenu（items 数组驱动，roving tabindex，选中回焦触发器）
         6、右键菜单 ContextMenu（右键 / Shift+F10 / 菜单键呼出，fixed 贴指针）
         7、轻提示 Toast（声明式 open + duration，region 常驻并 aria-live 播报）
+v0.5.0:
+    date:2026-12-09
+    changes:
+      - 优化改造
+        1、修复 TreeSelect / Cascader 未传 open 时点击不展开的问题：改为组件内部维护展开状态，传 open 时仍为受控
+        2、修复文档演示：TreeSelect / VirtualList / InfiniteScroll 的 data-demo 键与注册键不一致导致预览空白；补齐 VirtualList / InfiniteScroll 演示容器的 display:block，避免自定义元素默认 inline 使高度失效
+        3、单元测试补齐至 30 个组件共 84 个用例
+      - 新增功能（折叠与数据）
+        1、折叠面板 Collapsible（触发器 + 内容，aria-expanded / aria-controls）
+        2、手风琴 Accordion（单开 / 多开，触发器 roving，面板 role="region"）
+        3、标签页 Tabs（横向 / 纵向，方向键移动即切换，tab / tablist / tabpanel 语义）
+        4、树形选择 Tree（层级展开、单选 / 多选、aria-level / aria-expanded / aria-selected）
+        5、虚拟列表 VirtualList（固定行高窗口化，只渲染视口附近的行）
+        6、触底加载 InfiniteScroll（距底部 distance 触发 loadmore，loading 去重）
+        7、级联选择 Cascader（多列联动，选中叶子提交路径）
+        8、树形下拉 TreeSelect（触发器 + 面板树，点叶子选中并收起）

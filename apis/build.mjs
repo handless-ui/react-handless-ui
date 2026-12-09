@@ -250,7 +250,7 @@ function buildToc(content) {
     const text = label ? label[1] : stripTags(h2[1].replace(/^\s*<span[^>]*>[\s\S]*?<\/span>/, ''));
     items.push({ id: m[1], text });
   }
-  // 有些页面（比如更新日志）不按 section 分块：认带 data-toc-label 的锚点，再退一步认带 id 的 h2
+  // 有些页面不按 section 分块：认带 data-toc-label 的锚点，再退一步认带 id 的 h2
   if (!items.length) {
     const marked = /<([a-z]+)[^>]*\sid="([^"]+)"[^>]*\sdata-toc-label="([^"]*)"/g;
     let m;
